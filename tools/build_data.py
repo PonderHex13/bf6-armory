@@ -29,7 +29,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, ".cache")
 OUT = os.path.join(ROOT, "data", "weapons.json")
 PATCHES = os.path.join(ROOT, "data", "patches.json")
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
+# Identify honestly; this runs only when someone starts it, a few dozen requests with a pause between each.
+UA = "bf6-armory-data-builder/1.0 (fan stats page; +https://gitlab.com/ponderhex13/bf6-armory)"
 
 COMP_BASE = "https://www.companionbattlefield.com"
 BFIN_BASE = "https://battlefinity.gg"

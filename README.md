@@ -1,6 +1,6 @@
 # BF6 Armory
 
-Weapon stats for every Battlefield 6 multiplayer weapon (68 as of Season 4). It covers damage dropoff, time to kill, fire rate, velocity, magazine, reload and ADS. You can compare up to 6 weapons on one chart.
+Weapon stats for every Battlefield 6 multiplayer weapon (68 as of Season 5). It covers damage dropoff, time to kill, fire rate, velocity, magazine, reload and ADS. You can compare up to 6 weapons on one chart.
 
 It's a static site (plain HTML/CSS/JS), with no build step and no dependencies.
 
@@ -37,10 +37,10 @@ The script uses only the standard library. It merges two community sources:
 
 | Source | Used for |
 |---|---|
-| [Battlefield Companion](https://www.companionbattlefield.com/weapons) | Stats taken from the game files (RPM, velocity, mag, reload, ADS, recoil), plus sniper and shotgun damage. Its range tables still use the damage model from before 1.3.3.0, so they aren't used for other weapons. |
+| [Battlefield Companion](https://www.companionbattlefield.com/weapons) | Stats taken from the game files (RPM, velocity, mag, reload, ADS, recoil), the damage drop-off distances, and sniper and shotgun damage. Its range tables round damage to the shots-to-kill threshold (25 instead of 26), so the per-hit values come from Battlefinity. |
 | [Battlefinity](https://battlefinity.gg/weapon-stats/battlefield) | Damage values for all other weapons, split by chest, stomach/limbs and head as in the 1.3.3.0 model. The range distances (9/21/36/75 m) still come from Companion, because Battlefinity rounds them to 10/20/35. Also headshot multipliers, the Season 5 weapons (marked **NEW**) and any gaps. |
 
-Where the two sources disagree on a stat, the site shows Companion's value. Battlefinity's value is kept in `battlefinityDiffers` and shown in the weapon's detail row.
+Where the two sources disagree on a stat, the site shows Companion's value. Battlefinity's value is kept in `battlefinityDiffers` and shown in the weapon's detail row. Headshot multipliers are the standard-ammo values from `STANDARD_HS` in `tools/build_data.py`, cross-checked against rnkd.gg.
 
 If a site changes its HTML, the parsers in `tools/build_data.py` (`parse_companion`, `parse_battlefinity`) need updating.
 
@@ -62,11 +62,17 @@ To fix or add a weapon by hand, edit `data/weapons.json` directly (it's regenera
 ```
 index.html            page
 assets/app.js         table, filters, compare chart
-assets/style.css      styles (dark by default, follows the system light theme)
+assets/style.css      styles (dark theme, orange accent)
 data/weapons.json     generated weapon data
 tools/build_data.py   scraper and merger
 tools/ui_check.py     browser check with screenshots (Playwright)
 data/patches.json     patch-note changes applied on top of the scraped data
 ```
 
-Fan-made, not affiliated with EA or Battlefield Studios.
+## License and data
+
+The code (HTML, CSS, JavaScript, Python) is MIT-licensed, see [LICENSE](LICENSE).
+
+The weapon data in `data/` is **not** covered by the MIT license. It's compiled from the community sites above (Battlefield Companion, Battlefinity) and EA's patch notes, and remains subject to their terms. Credit them if you reuse it. `tools/build_data.py` identifies itself to those sites and only runs when you start it.
+
+Fan-made, not affiliated with or endorsed by Electronic Arts or Battlefield Studios. Battlefield and Battlefield 6 are trademarks of Electronic Arts Inc.
