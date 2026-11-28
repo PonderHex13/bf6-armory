@@ -38,7 +38,7 @@ CACHE = os.path.join(ROOT, ".cache")
 OUT = os.path.join(ROOT, "data", "weapons.json")
 PATCHES = os.path.join(ROOT, "data", "patches.json")
 # Identify honestly; this runs only when someone starts it, with a pause between requests.
-UA = "bf6-armory-data-builder/1.0 (fan stats page; +https://gitlab.com/ponderhex13/bf6-armory)"
+UA = "bf6-armory-data-builder/1.0 (fan stats page; +https://github.com/PonderHex13/bf6-armory)"
 
 BT_BASE = "https://battlefield6tracker.com"
 COMP_BASE = "https://www.companionbattlefield.com"
