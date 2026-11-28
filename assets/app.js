@@ -268,11 +268,9 @@ function renderCompare() {
     }, "Clear all"));
   }
   const empty = ws.length === 0;
-  $("#cmpEmpty").hidden = !empty;
-  $("#chart").hidden = empty;
   $("#cmpStats").hidden = empty;
+  drawChart(ws); // with no weapons it draws empty axes and a hint
   if (empty) return;
-  drawChart(ws);
   statsTable(ws);
 }
 
@@ -331,7 +329,7 @@ function drawChart(ws) {
 
   const lastBreak = Math.max(0, ...ws.flatMap((w) => (w.damage ?? []).map((b) => b.to ?? b.from)));
   // Distance axis: 25% past the last drop-off of any selected weapon, rounded up; 50-300 m.
-  const xMax = Math.min(300, Math.max(50, niceMax(lastBreak * 1.25)));
+  const xMax = ws.length ? Math.min(300, Math.max(50, niceMax(lastBreak * 1.25))) : 100;
   const isTtk = state.chart === "ttk";
   const isSweet = (w, b) => { const a = w.damage, i = a.indexOf(b); return i > 0 && b.dmg > a[i - 1].dmg; };
   // Lines stay straight through sweet spots (the bars above the plot mark them):
@@ -358,7 +356,7 @@ function drawChart(ws) {
     }
     return { w, pts, color: colorOf(w.id) };
   });
-  const yMax = niceMax(Math.max(1, ...series.flatMap((s) => s.pts.map((p) => p[1]))) * 1.08);
+  const yMax = ws.length ? niceMax(Math.max(1, ...series.flatMap((s) => s.pts.map((p) => p[1]))) * 1.08) : isTtk ? 600 : 100;
   const x = (d) => m.l + (d / xMax) * iw;
   const y = (v) => m.t + ih - (v / yMax) * ih;
 
@@ -450,6 +448,19 @@ function drawChart(ws) {
   for (const c of top) {
     root.append(lineAt(c, { stroke: surface, "stroke-width": 6, "stroke-linecap": "round" }));
     root.append(lineAt(c, { stroke: series[focus].color, "stroke-width": 2.5, "stroke-linecap": "round" }));
+  }
+
+  if (!ws.length) {
+    const lines = iw < 520
+      ? ["Add weapons with ＋", "in the table below (up to 6)"]
+      : ["Add weapons with ＋ in the table below to compare them (up to 6)"];
+    lines.forEach((line, i) => {
+      const t = svg("text", { x: m.l + iw / 2, y: m.t + ih / 2 + (i - (lines.length - 1) / 2) * 20, "text-anchor": "middle", class: "chart-hint" });
+      t.textContent = line;
+      root.append(t);
+    });
+    box.replaceChildren(root);
+    return;
   }
 
   const hair = svg("line", { class: "hair", y1: m.t, y2: m.t + ih, visibility: "hidden" });

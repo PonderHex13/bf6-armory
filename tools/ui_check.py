@@ -73,7 +73,8 @@ with sync_playwright() as p:
         # clear all empties the comparison
         page.fill("#q", "")
         page.click(".clear-btn")
-        page.wait_for_selector("#cmpEmpty:not([hidden])")
+        page.wait_for_selector("#chart .chart-hint")
+        shot("empty", page.locator(".compare"))
         page.close()
     browser.close()
 server.shutdown()
