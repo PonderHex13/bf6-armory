@@ -1,0 +1,4281 @@
+{
+ "meta": {
+  "generated": "2026-11-28",
+  "season": "Season 5",
+  "patches": [
+   {
+    "name": "Update 1.3.3.0",
+    "date": "2026-06-30",
+    "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-3-3-0"
+   },
+   {
+    "name": "Update 1.4.3.0",
+    "date": "2026-09-15",
+    "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-4-3-0"
+   },
+   {
+    "name": "Update 2.1.2.0 (Season 5: Casino Heist)",
+    "date": "2026-11-10",
+    "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-2-1-2-0"
+   }
+  ],
+  "categories": [
+   "Assault Rifle",
+   "Carbine",
+   "SMG",
+   "LMG",
+   "DMR",
+   "Sniper Rifle",
+   "Shotgun",
+   "Pistol"
+  ],
+  "sources": [
+   {
+    "id": "companion",
+    "name": "Battlefield Companion",
+    "url": "https://www.companionbattlefield.com/weapons",
+    "note": "Game-file data, changelist-29122033, last modified 2026-08-18"
+   },
+   {
+    "id": "battlefinity",
+    "name": "Battlefinity",
+    "url": "https://battlefinity.gg/weapon-stats/battlefield",
+    "note": "Used for weapons missing from Companion, headshot multipliers and gaps"
+   }
+  ]
+ },
+ "weapons": [
+  {
+   "id": "ak4d",
+   "name": "AK4D",
+   "category": "Assault Rifle",
+   "rpm": 514,
+   "velocity": 680,
+   "mag": 20,
+   "reload": 2.47,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 25,
+   "control": 34,
+   "mobility": 52,
+   "hsMult": 1.4,
+   "recoilV": 0.85,
+   "recoilH": 20,
+   "unlock": "Account rank 35",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "b36a4",
+   "name": "B36A4",
+   "category": "Assault Rifle",
+   "rpm": 720,
+   "velocity": 740,
+   "mag": 30,
+   "reload": 2.38,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 27,
+   "control": 42,
+   "mobility": 52,
+   "hsMult": 1.4,
+   "recoilV": 0.73,
+   "recoilH": 28,
+   "unlock": "Account rank 14",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "ef88",
+   "name": "EF88",
+   "category": "Assault Rifle",
+   "rpm": 675,
+   "velocity": 724,
+   "mag": 30,
+   "reload": 2.4,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 28,
+   "control": 41,
+   "mobility": 52,
+   "hsMult": 1.34,
+   "recoilV": 0.72,
+   "recoilH": 26.1,
+   "unlock": null,
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 34.84
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 27.6
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 23.05
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "velocity": 670
+   }
+  },
+  {
+   "id": "kord-6p67",
+   "name": "KORD 6P67",
+   "category": "Assault Rifle",
+   "rpm": 900,
+   "velocity": 724,
+   "mag": 30,
+   "reload": 2.45,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 33,
+   "control": 55,
+   "mobility": 52,
+   "hsMult": 1.4,
+   "recoilV": 0.54,
+   "recoilH": 28.9,
+   "unlock": "Challenge unlock",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "l85a3",
+   "name": "L85A3",
+   "category": "Assault Rifle",
+   "rpm": 635,
+   "velocity": 778,
+   "mag": 30,
+   "reload": 2.77,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 32,
+   "control": 44,
+   "mobility": 52,
+   "hsMult": 1.4,
+   "recoilV": 0.67,
+   "recoilH": 22.8,
+   "unlock": "Challenge unlock",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m16a4",
+   "name": "M16A4",
+   "category": "Assault Rifle",
+   "rpm": 771,
+   "velocity": 680,
+   "mag": 30,
+   "reload": 2.2,
+   "ads": 300,
+   "hipfire": 40,
+   "precision": 27,
+   "control": 41,
+   "mobility": 52,
+   "hsMult": 1.4,
+   "recoilV": 0.73,
+   "recoilH": 29.17,
+   "unlock": "Battle Pass · Tiger Shark",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "ads": 250
+   }
+  },
+  {
+   "id": "m433",
+   "name": "M433",
+   "category": "Assault Rifle",
+   "rpm": 830,
+   "velocity": 630,
+   "mag": 30,
+   "reload": 2.38,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 20,
+   "control": 40,
+   "mobility": 52,
+   "hsMult": 1.4,
+   "recoilV": 0.79,
+   "recoilH": 41.4,
+   "unlock": "Account rank 1",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "mk-24",
+   "name": "MK 24",
+   "category": "Assault Rifle",
+   "rpm": 635,
+   "velocity": 556,
+   "mag": 20,
+   "reload": 2.534,
+   "ads": 250,
+   "hipfire": 47,
+   "precision": 24,
+   "control": 38,
+   "mobility": 50,
+   "hsMult": 1.57,
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 40.82
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 32.34
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 27
+    }
+   ],
+   "source": "battlefinity",
+   "fieldSource": {
+    "rpm": "battlefinity",
+    "velocity": "battlefinity",
+    "mag": "battlefinity",
+    "reload": "battlefinity",
+    "ads": "battlefinity",
+    "hipfire": "battlefinity",
+    "precision": "battlefinity",
+    "control": "battlefinity",
+    "mobility": "battlefinity",
+    "damage": "battlefinity",
+    "hsMult": "standard ammo"
+   },
+   "new": true,
+   "battlefinityDiffers": {
+    "hs": 1.8
+   }
+  },
+  {
+   "id": "nvo-228e",
+   "name": "NVO-228E",
+   "category": "Assault Rifle",
+   "rpm": 654,
+   "velocity": 626,
+   "mag": 30,
+   "reload": 2.5,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 25,
+   "control": 41,
+   "mobility": 52,
+   "hsMult": 1.4,
+   "recoilV": 0.73,
+   "recoilH": 28.9,
+   "unlock": "Challenge unlock",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 27.5,
+     "limb": 23,
+     "head": 38.5
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 21.6,
+     "limb": 18.2,
+     "head": 30.24
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "sor-556-mk2",
+   "name": "SOR-556 Mk2",
+   "category": "Assault Rifle",
+   "rpm": 568,
+   "velocity": 768,
+   "mag": 30,
+   "reload": 2.38,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 45,
+   "control": 47,
+   "mobility": 52,
+   "hsMult": 1.4,
+   "recoilV": 0.62,
+   "recoilH": 12.7,
+   "unlock": "Account rank 25",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "tr-7",
+   "name": "TR-7",
+   "category": "Assault Rifle",
+   "rpm": 720,
+   "velocity": 604,
+   "mag": 20,
+   "reload": 2.4,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 17,
+   "control": 26,
+   "mobility": 52,
+   "hsMult": 1.4,
+   "recoilV": 1.16,
+   "recoilH": 40.8,
+   "unlock": "Account rank 50",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "vcr-2",
+   "name": "VCR-2",
+   "category": "Assault Rifle",
+   "rpm": 900,
+   "velocity": 660,
+   "mag": 30,
+   "reload": 2.43,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 19,
+   "control": 40,
+   "mobility": 52,
+   "hsMult": 1.4,
+   "recoilV": 0.82,
+   "recoilH": 50.3,
+   "unlock": "Battle Pass · WOODLAND RANGERS",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "ak-205",
+   "name": "AK-205",
+   "category": "Carbine",
+   "rpm": 720,
+   "velocity": 708,
+   "mag": 30,
+   "reload": 2.48,
+   "ads": 200,
+   "hipfire": 47,
+   "precision": 88,
+   "control": 57,
+   "mobility": 60,
+   "hsMult": 1.4,
+   "recoilV": 0.51,
+   "recoilH": 7.4,
+   "unlock": "Account rank 22",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 17.8,
+     "limb": 14.9,
+     "head": 24.92
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 15,
+     "limb": 12.6,
+     "head": 21
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.9,
+     "limb": 10.8,
+     "head": 18.06
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "brod3",
+   "name": "BROD3",
+   "category": "Carbine",
+   "rpm": 830,
+   "velocity": 563,
+   "mag": 30,
+   "reload": 2.22,
+   "ads": 200,
+   "hipfire": 47,
+   "precision": 27,
+   "control": 35,
+   "mobility": 60,
+   "hsMult": 1.34,
+   "recoilV": 0.84,
+   "recoilH": 24.3,
+   "unlock": null,
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 34.84
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 21.6,
+     "limb": 18.2,
+     "head": 28.94
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.8,
+     "limb": 14.9,
+     "head": 23.85
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 23.05
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 19.7
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "velocity": 580
+   }
+  },
+  {
+   "id": "grt-bc",
+   "name": "GRT-BC",
+   "category": "Carbine",
+   "rpm": 830,
+   "velocity": 563,
+   "mag": 30,
+   "reload": 2.5,
+   "ads": 167,
+   "hipfire": 47,
+   "precision": 26,
+   "control": 37,
+   "mobility": 60,
+   "hsMult": 1.4,
+   "recoilV": 0.81,
+   "recoilH": 26.1,
+   "unlock": "Account rank 41",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 21.6,
+     "limb": 18.1,
+     "head": 30.24
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.8,
+     "limb": 14.9,
+     "head": 24.92
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.7,
+     "limb": 12.3,
+     "head": 20.58
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "patch",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "companion",
+    "hsMult": "standard ammo"
+   },
+   "patched": [
+    {
+     "name": "Update 2.1.2.0 (Season 5: Casino Heist)",
+     "date": "2026-11-10",
+     "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-2-1-2-0",
+     "what": "Base ADS speed one tier faster (200 to 167 ms, which matches Battlefinity)"
+    }
+   ]
+  },
+  {
+   "id": "m277",
+   "name": "M277",
+   "category": "Carbine",
+   "rpm": 720,
+   "velocity": 592,
+   "mag": 20,
+   "reload": 2.38,
+   "ads": 200,
+   "hipfire": 47,
+   "precision": 21,
+   "control": 32,
+   "mobility": 60,
+   "hsMult": 1.4,
+   "recoilV": 0.95,
+   "recoilH": 34.4,
+   "unlock": "Account rank 11",
+   "damage": [
+    {
+     "from": 0,
+     "to": 75,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m417-a2",
+   "name": "M417 A2",
+   "category": "Carbine",
+   "rpm": 654,
+   "velocity": 560,
+   "mag": 20,
+   "reload": 2.47,
+   "ads": 200,
+   "hipfire": 47,
+   "precision": 27,
+   "control": 31,
+   "mobility": 60,
+   "hsMult": 1.4,
+   "recoilV": 0.94,
+   "recoilH": 15.4,
+   "unlock": "Account rank 32",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 27.5,
+     "limb": 23,
+     "head": 38.5
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 21.6,
+     "limb": 18.2,
+     "head": 30.24
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m4a1",
+   "name": "M4A1",
+   "category": "Carbine",
+   "rpm": 900,
+   "velocity": 590,
+   "mag": 30,
+   "reload": 2.2,
+   "ads": 200,
+   "hipfire": 47,
+   "precision": 25,
+   "control": 36,
+   "mobility": 60,
+   "hsMult": 1.4,
+   "recoilV": 0.85,
+   "recoilH": 30.7,
+   "unlock": "Account rank 2",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 21.6,
+     "limb": 18.2,
+     "head": 30.24
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.8,
+     "limb": 14.9,
+     "head": 24.92
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "nsw4",
+   "name": "NSW4",
+   "category": "Carbine",
+   "rpm": 654,
+   "velocity": 313,
+   "mag": 30,
+   "reload": 2.367,
+   "ads": 200,
+   "hipfire": 47,
+   "precision": 28,
+   "control": 40,
+   "mobility": 64,
+   "hsMult": 1.4,
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    }
+   ],
+   "source": "battlefinity",
+   "fieldSource": {
+    "rpm": "battlefinity",
+    "velocity": "battlefinity",
+    "mag": "battlefinity",
+    "reload": "battlefinity",
+    "ads": "battlefinity",
+    "hipfire": "battlefinity",
+    "precision": "battlefinity",
+    "control": "battlefinity",
+    "mobility": "battlefinity",
+    "damage": "battlefinity",
+    "hsMult": "standard ammo"
+   },
+   "new": true
+  },
+  {
+   "id": "qbz-192",
+   "name": "QBZ-192",
+   "category": "Carbine",
+   "rpm": 771,
+   "velocity": 608,
+   "mag": 30,
+   "reload": 2.57,
+   "ads": 200,
+   "hipfire": 47,
+   "precision": 32,
+   "control": 38,
+   "mobility": 60,
+   "hsMult": 1.4,
+   "recoilV": 0.77,
+   "recoilH": 19.9,
+   "unlock": "Challenge · DANGER CLOSE 1",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 21.6,
+     "limb": 18.2,
+     "head": 30.24
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.8,
+     "limb": 14.9,
+     "head": 24.92
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "sg-553r",
+   "name": "SG 553R",
+   "category": "Carbine",
+   "rpm": 720,
+   "velocity": 483,
+   "mag": 30,
+   "reload": 2.5,
+   "ads": 200,
+   "hipfire": 47,
+   "precision": 23,
+   "control": 37,
+   "mobility": 60,
+   "hsMult": 1.4,
+   "recoilV": 0.83,
+   "recoilH": 35.8,
+   "unlock": "Challenge unlock",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "sor-300sc",
+   "name": "SOR-300SC",
+   "category": "Carbine",
+   "rpm": 600,
+   "velocity": 528,
+   "mag": 30,
+   "reload": 2.25,
+   "ads": 200,
+   "hipfire": 47,
+   "precision": 40,
+   "control": 40,
+   "mobility": 60,
+   "hsMult": 1.4,
+   "recoilV": 0.74,
+   "recoilH": 15.8,
+   "unlock": "Battle Pass · ROGUE OPERATORS",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "cz3a1",
+   "name": "CZ3A1",
+   "category": "SMG",
+   "rpm": 981,
+   "velocity": 336,
+   "mag": 30,
+   "reload": 2.22,
+   "ads": 167,
+   "hipfire": 47,
+   "precision": 21,
+   "control": 48,
+   "mobility": 68,
+   "hsMult": 1.4,
+   "recoilV": 0.68,
+   "recoilH": 50.8,
+   "unlock": "Battle Pass · NIGHTFALL",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.9,
+     "limb": 10.8,
+     "head": 18.06
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "kv9",
+   "name": "KV9",
+   "category": "SMG",
+   "rpm": 1080,
+   "velocity": 362,
+   "mag": 17,
+   "reload": 2.38,
+   "ads": 167,
+   "hipfire": 47,
+   "precision": 23,
+   "control": 60,
+   "mobility": 68,
+   "hsMult": 1.4,
+   "recoilV": 0.54,
+   "recoilH": 50,
+   "unlock": "Account rank 45",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.9,
+     "limb": 10.8,
+     "head": 18.06
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "pp-19",
+   "name": "PP-19",
+   "category": "SMG",
+   "rpm": 720,
+   "velocity": 444,
+   "mag": 30,
+   "reload": 2.47,
+   "ads": 167,
+   "hipfire": 47,
+   "precision": 50,
+   "control": 54,
+   "mobility": 68,
+   "hsMult": 1.4,
+   "recoilV": 0.54,
+   "recoilH": 18,
+   "unlock": null,
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.9,
+     "limb": 10.8,
+     "head": 18.06
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "pw5a3",
+   "name": "PW5A3",
+   "category": "SMG",
+   "rpm": 771,
+   "velocity": 408,
+   "mag": 30,
+   "reload": 2.52,
+   "ads": 167,
+   "hipfire": 47,
+   "precision": 35,
+   "control": 53,
+   "mobility": 68,
+   "hsMult": 1.4,
+   "recoilV": 0.56,
+   "recoilH": 28.3,
+   "unlock": "Account rank 6",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.9,
+     "limb": 10.8,
+     "head": 18.06
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "pw7a2",
+   "name": "PW7A2",
+   "category": "SMG",
+   "rpm": 947,
+   "velocity": 576,
+   "mag": 30,
+   "reload": 2.18,
+   "ads": 167,
+   "hipfire": 47,
+   "precision": 38,
+   "control": 58,
+   "mobility": 68,
+   "hsMult": 1.4,
+   "recoilV": 0.51,
+   "recoilH": 27.8,
+   "unlock": "Account rank 19",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.9,
+     "limb": 10.8,
+     "head": 18.06
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "rspr",
+   "name": "RSPR",
+   "category": "SMG",
+   "rpm": 720,
+   "velocity": 453,
+   "mag": 20,
+   "reload": 2.334,
+   "ads": 167,
+   "hipfire": 47,
+   "precision": 26,
+   "control": 39,
+   "mobility": 68,
+   "hsMult": 1.4,
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    }
+   ],
+   "source": "battlefinity",
+   "fieldSource": {
+    "rpm": "battlefinity",
+    "velocity": "battlefinity",
+    "mag": "battlefinity",
+    "reload": "battlefinity",
+    "ads": "battlefinity",
+    "hipfire": "battlefinity",
+    "precision": "battlefinity",
+    "control": "battlefinity",
+    "mobility": "battlefinity",
+    "damage": "battlefinity",
+    "hsMult": "standard ammo"
+   },
+   "new": true,
+   "battlefinityDiffers": {
+    "hs": 1.57
+   }
+  },
+  {
+   "id": "scw-10",
+   "name": "SCW-10",
+   "category": "SMG",
+   "rpm": 800,
+   "velocity": 398,
+   "mag": 15,
+   "reload": 2.6,
+   "ads": 167,
+   "hipfire": 47,
+   "precision": 23,
+   "control": 43,
+   "mobility": 68,
+   "hsMult": 1.4,
+   "recoilV": 0.71,
+   "recoilH": 33.5,
+   "unlock": "Challenge unlock",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 36,
+     "to": 55,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 55,
+     "to": 75,
+     "dmg": 14.3,
+     "limb": 12,
+     "head": 20.02
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.76,
+     "limb": 10.7,
+     "head": 17.86
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "patch",
+    "hsMult": "standard ammo"
+   },
+   "patched": [
+    {
+     "name": "Update 2.1.2.0 (Season 5: Casino Heist)",
+     "date": "2026-11-10",
+     "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-2-1-2-0",
+     "what": "New drop-off step at 55 m (14.3 chest from 55-75 m) and a damage floor of 12.76 beyond 75 m"
+    }
+   ]
+  },
+  {
+   "id": "sgx",
+   "name": "SGX",
+   "category": "SMG",
+   "rpm": 830,
+   "velocity": 378,
+   "mag": 30,
+   "reload": 2.52,
+   "ads": 133,
+   "hipfire": 47,
+   "precision": 30,
+   "control": 51,
+   "mobility": 68,
+   "hsMult": 1.4,
+   "recoilV": 0.6,
+   "recoilH": 31.7,
+   "unlock": "Account rank 1",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.9,
+     "limb": 10.8,
+     "head": 18.06
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "ads": 167
+   }
+  },
+  {
+   "id": "sl9",
+   "name": "SL9",
+   "category": "SMG",
+   "rpm": 675,
+   "velocity": 486,
+   "mag": 30,
+   "reload": 2.65,
+   "ads": 133,
+   "hipfire": 47,
+   "precision": 61,
+   "control": 55,
+   "mobility": 68,
+   "hsMult": 1.4,
+   "recoilV": 0.52,
+   "recoilH": 13,
+   "unlock": "Challenge unlock",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.9,
+     "limb": 10.8,
+     "head": 18.06
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "umg-40",
+   "name": "UMG-40",
+   "category": "SMG",
+   "rpm": 635,
+   "velocity": 467,
+   "mag": 30,
+   "reload": 2.52,
+   "ads": 167,
+   "hipfire": 47,
+   "precision": 53,
+   "control": 49,
+   "mobility": 68,
+   "hsMult": 1.4,
+   "recoilV": 0.6,
+   "recoilH": 13,
+   "unlock": "Account rank 29",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 21.6,
+     "limb": 18.2,
+     "head": 30.24
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.8,
+     "limb": 14.9,
+     "head": 24.92
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "usg-90",
+   "name": "USG-90",
+   "category": "SMG",
+   "rpm": 900,
+   "velocity": 543,
+   "mag": 50,
+   "reload": 3,
+   "ads": 167,
+   "hipfire": 47,
+   "precision": 35,
+   "control": 56,
+   "mobility": 68,
+   "hsMult": 1.4,
+   "recoilV": 0.55,
+   "recoilH": 35.5,
+   "unlock": "Account rank 36",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 17.8,
+     "limb": 14.9,
+     "head": 24.92
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 15,
+     "limb": 12.6,
+     "head": 21
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.9,
+     "limb": 10.8,
+     "head": 18.06
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "drs-iar",
+   "name": "DRS-IAR",
+   "category": "LMG",
+   "rpm": 771,
+   "velocity": 680,
+   "mag": 30,
+   "reload": 2.47,
+   "ads": 367,
+   "hipfire": 34,
+   "precision": 24,
+   "control": 43,
+   "mobility": 44,
+   "hsMult": 1.4,
+   "recoilV": 0.71,
+   "recoilH": 29.3,
+   "unlock": "Account rank 9",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "kts100-mk8",
+   "name": "KTS100 MK8",
+   "category": "LMG",
+   "rpm": 514,
+   "velocity": 808,
+   "mag": 60,
+   "reload": 3.25,
+   "ads": 367,
+   "hipfire": 34,
+   "precision": 66,
+   "control": 55,
+   "mobility": 38,
+   "hsMult": 1.4,
+   "recoilV": 0.52,
+   "recoilH": 9.5,
+   "unlock": "Challenge unlock",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "l110",
+   "name": "L110",
+   "category": "LMG",
+   "rpm": 720,
+   "velocity": 740,
+   "mag": 100,
+   "reload": 6.5,
+   "ads": 367,
+   "hipfire": 29,
+   "precision": 29,
+   "control": 53,
+   "mobility": 30,
+   "hsMult": 1.4,
+   "recoilV": 0.57,
+   "recoilH": 31,
+   "unlock": "Account rank 1",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "ads": 433
+   }
+  },
+  {
+   "id": "m-60",
+   "name": "M/60",
+   "category": "LMG",
+   "rpm": 514,
+   "velocity": 680,
+   "mag": 100,
+   "reload": 7.35,
+   "ads": 433,
+   "hipfire": 29,
+   "precision": 23,
+   "control": 41,
+   "mobility": 30,
+   "hsMult": 1.4,
+   "recoilV": 0.74,
+   "recoilH": 29.9,
+   "unlock": "Account rank 1",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m121-a2",
+   "name": "M121 A2",
+   "category": "LMG",
+   "rpm": 654,
+   "velocity": 560,
+   "mag": 50,
+   "reload": 6.27,
+   "ads": 367,
+   "hipfire": 34,
+   "precision": 20,
+   "control": 38,
+   "mobility": 34,
+   "hsMult": 1.4,
+   "recoilV": 0.81,
+   "recoilH": 31.8,
+   "unlock": "Battle Pass · STEEL TALON",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m123k",
+   "name": "M123K",
+   "category": "LMG",
+   "rpm": 830,
+   "velocity": 630,
+   "mag": 100,
+   "reload": 6.65,
+   "ads": 367,
+   "hipfire": 34,
+   "precision": 21,
+   "control": 53,
+   "mobility": 34,
+   "hsMult": 1.4,
+   "recoilV": 0.61,
+   "recoilH": 47.7,
+   "unlock": "Account rank 38",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m240l",
+   "name": "M240L",
+   "category": "LMG",
+   "rpm": 600,
+   "velocity": 590,
+   "mag": 50,
+   "reload": 4.25,
+   "ads": 433,
+   "hipfire": 29,
+   "precision": 21,
+   "control": 38,
+   "mobility": 30,
+   "hsMult": 1.4,
+   "recoilV": 0.81,
+   "recoilH": 34.5,
+   "unlock": "Challenge unlock",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m250",
+   "name": "M250",
+   "category": "LMG",
+   "rpm": 675,
+   "velocity": 724,
+   "mag": 50,
+   "reload": 5.75,
+   "ads": 433,
+   "hipfire": 29,
+   "precision": 22,
+   "control": 43,
+   "mobility": 30,
+   "hsMult": 1.4,
+   "recoilV": 0.73,
+   "recoilH": 35.9,
+   "unlock": "Account rank 46",
+   "damage": [
+    {
+     "from": 0,
+     "to": null,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "battlefinity",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "rpk-74m",
+   "name": "RPK-74M",
+   "category": "LMG",
+   "rpm": 685,
+   "velocity": 808,
+   "mag": 45,
+   "reload": 2.78,
+   "ads": 367,
+   "hipfire": 34,
+   "precision": 55,
+   "control": 60,
+   "mobility": 44,
+   "hsMult": 1.4,
+   "recoilV": 0.48,
+   "recoilH": 16.1,
+   "unlock": "Battle Pass · Warlords Hunters",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.7,
+     "limb": 12.2,
+     "head": 20.58
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "rpkm",
+   "name": "RPKM",
+   "category": "LMG",
+   "rpm": 553,
+   "velocity": 630,
+   "mag": 40,
+   "reload": 2.8,
+   "ads": 367,
+   "hipfire": 34,
+   "precision": 35,
+   "control": 45,
+   "mobility": 44,
+   "hsMult": 1.4,
+   "recoilV": 0.66,
+   "recoilH": 17.5,
+   "unlock": "Account rank 30",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 27.5,
+     "limb": 23,
+     "head": 38.5
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 21.6,
+     "limb": 18.2,
+     "head": 30.24
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "z84m",
+   "name": "Z84M",
+   "category": "LMG",
+   "rpm": 720,
+   "velocity": 604,
+   "mag": 100,
+   "reload": 6.726,
+   "ads": 433,
+   "hipfire": 29,
+   "precision": 17,
+   "control": 35,
+   "mobility": 28,
+   "hsMult": 1.4,
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 35,
+     "limb": 29.8,
+     "head": 49
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 26,
+     "limb": 21.8,
+     "head": 36.4
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 20.6,
+     "limb": 17.3,
+     "head": 28.84
+    }
+   ],
+   "source": "battlefinity",
+   "fieldSource": {
+    "rpm": "battlefinity",
+    "velocity": "battlefinity",
+    "mag": "battlefinity",
+    "reload": "battlefinity",
+    "ads": "battlefinity",
+    "hipfire": "battlefinity",
+    "precision": "battlefinity",
+    "control": "battlefinity",
+    "mobility": "battlefinity",
+    "damage": "battlefinity",
+    "hsMult": "standard ammo"
+   },
+   "new": true,
+   "battlefinityDiffers": {
+    "hs": 1.57
+   }
+  },
+  {
+   "id": "grt-cps",
+   "name": "GRT-CPS",
+   "category": "DMR",
+   "rpm": 360,
+   "velocity": 760,
+   "mag": 20,
+   "reload": 2.75,
+   "ads": 300,
+   "hipfire": 34,
+   "precision": 76,
+   "control": 26,
+   "mobility": 52,
+   "hsMult": 1.5,
+   "recoilV": 1.06,
+   "recoilH": 8,
+   "unlock": "Battle Pass · DEATH STALKERS",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 29.5,
+     "limb": 26.8,
+     "head": 44.25
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 27.5,
+     "limb": 25,
+     "head": 41.25
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 26.3,
+     "limb": 23.8,
+     "head": 39.45
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "ads": 250
+   }
+  },
+  {
+   "id": "lmr27",
+   "name": "LMR27",
+   "category": "DMR",
+   "rpm": 450,
+   "velocity": 800,
+   "mag": 10,
+   "reload": 3.03,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 66,
+   "control": 31,
+   "mobility": 52,
+   "hsMult": 1.34,
+   "recoilV": 0.92,
+   "recoilH": 11,
+   "unlock": "Account rank 16",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 29.5,
+     "limb": 26.8,
+     "head": 39.53
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 27.5,
+     "limb": 25,
+     "head": 36.85
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 26.3,
+     "limb": 23.8,
+     "head": 35.24
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m39-emr",
+   "name": "M39 EMR",
+   "category": "DMR",
+   "rpm": 257,
+   "velocity": 760,
+   "mag": 20,
+   "reload": 2.53,
+   "ads": 367,
+   "hipfire": 34,
+   "precision": 65,
+   "control": 15,
+   "mobility": 44,
+   "hsMult": 1.5,
+   "recoilV": 1.75,
+   "recoilH": 8,
+   "unlock": "Account rank 4",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 41.7,
+     "limb": 37.7,
+     "head": 62.55
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 37.7,
+     "limb": 34.3,
+     "head": 56.55
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 34.3,
+     "limb": 31.3,
+     "head": 51.45
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "ads": 300
+   }
+  },
+  {
+   "id": "svdm",
+   "name": "SVDM",
+   "category": "DMR",
+   "rpm": 300,
+   "velocity": 760,
+   "mag": 10,
+   "reload": 2.5,
+   "ads": 300,
+   "hipfire": 34,
+   "precision": 55,
+   "control": 17,
+   "mobility": 44,
+   "hsMult": 1.5,
+   "recoilV": 1.57,
+   "recoilH": 10,
+   "unlock": "Challenge · DEADEYE 1",
+   "damage": [
+    {
+     "from": 0,
+     "to": 21,
+     "dmg": 41.7,
+     "limb": 37.7,
+     "head": 62.55
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 37.7,
+     "limb": 34.3,
+     "head": 56.55
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 34.3,
+     "limb": 31.3,
+     "head": 51.45
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "velocity": 640
+   }
+  },
+  {
+   "id": "svk-8-6",
+   "name": "SVK-8.6",
+   "category": "DMR",
+   "rpm": 150,
+   "velocity": 680,
+   "mag": 10,
+   "reload": 2.97,
+   "ads": 433,
+   "hipfire": 29,
+   "precision": 29,
+   "control": 8,
+   "mobility": 36,
+   "hsMult": 1.5,
+   "recoilV": 3.01,
+   "recoilH": 20,
+   "unlock": "Account rank 33",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 66.7,
+     "limb": 60.7,
+     "head": 100.05
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 57,
+     "limb": 52,
+     "head": 85.5
+    },
+    {
+     "from": 21,
+     "to": null,
+     "dmg": 52.5,
+     "limb": 47.7,
+     "head": 78.75
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "ads": 367
+   }
+  },
+  {
+   "id": "vssm",
+   "name": "VSSM",
+   "category": "DMR",
+   "rpm": 800,
+   "velocity": 303,
+   "mag": 20,
+   "reload": 2.47,
+   "ads": 250,
+   "hipfire": 47,
+   "precision": 80,
+   "control": 36,
+   "mobility": 56,
+   "hsMult": 1.8,
+   "recoilV": 0.8,
+   "recoilH": 9.14,
+   "unlock": null,
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 35.22,
+     "limb": 32.1,
+     "head": 63.4
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 27.48,
+     "limb": 25,
+     "head": 49.46
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 21.56,
+     "limb": 19.7,
+     "head": 38.81
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 20.67,
+     "limb": 18.8,
+     "head": 37.21
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 17.13,
+     "limb": 15.6,
+     "head": 30.83
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "companion",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "rpm": 450
+   }
+  },
+  {
+   "id": "elr-40",
+   "name": "ELR-40",
+   "category": "Sniper Rifle",
+   "rpm": 36,
+   "velocity": 788,
+   "mag": 7,
+   "reload": 2.4,
+   "ads": 367,
+   "hipfire": 34,
+   "precision": 100,
+   "control": 24,
+   "mobility": 42,
+   "hsMult": 1.75,
+   "damage": null,
+   "source": "battlefinity",
+   "fieldSource": {
+    "rpm": "battlefinity",
+    "velocity": "battlefinity",
+    "mag": "battlefinity",
+    "reload": "battlefinity",
+    "ads": "battlefinity",
+    "hipfire": "battlefinity",
+    "precision": "battlefinity",
+    "control": "battlefinity",
+    "mobility": "battlefinity",
+    "hsMult": "standard ammo"
+   },
+   "new": true
+  },
+  {
+   "id": "interdictor",
+   "name": "Interdictor",
+   "category": "Sniper Rifle",
+   "rpm": 31,
+   "velocity": 733,
+   "mag": 5,
+   "reload": 3.5,
+   "ads": 433,
+   "hipfire": 29,
+   "precision": 1,
+   "control": 11,
+   "mobility": 31,
+   "hsMult": 1.75,
+   "recoilV": 2.2,
+   "recoilH": 10,
+   "unlock": null,
+   "damage": [
+    {
+     "from": 0,
+     "to": 120,
+     "dmg": 80,
+     "limb": 80,
+     "head": 140
+    },
+    {
+     "from": 120,
+     "to": 160,
+     "dmg": 100,
+     "limb": 100,
+     "head": 175
+    },
+    {
+     "from": 160,
+     "to": null,
+     "dmg": 80,
+     "limb": 80,
+     "head": 140
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "patch",
+    "hsMult": "standard ammo"
+   },
+   "patched": [
+    {
+     "name": "Update 1.4.3.0",
+     "date": "2026-09-15",
+     "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-4-3-0",
+     "what": "Minimum damage 62 to 80, limb damage now matches chest, sweet spot 120-160 m with damage cut from 150 to 100"
+    }
+   ]
+  },
+  {
+   "id": "l115",
+   "name": "L115",
+   "category": "Sniper Rifle",
+   "rpm": 46,
+   "velocity": 742,
+   "mag": 5,
+   "reload": 2.75,
+   "ads": 367,
+   "hipfire": 34,
+   "precision": 100,
+   "control": 12,
+   "mobility": 46,
+   "hsMult": 1.75,
+   "recoilV": 2,
+   "recoilH": 4,
+   "unlock": "Battle Pass · Recruit",
+   "damage": [
+    {
+     "from": 0,
+     "to": 100,
+     "dmg": 80,
+     "limb": 53.6,
+     "head": 140
+    },
+    {
+     "from": 100,
+     "to": 133,
+     "dmg": 100,
+     "limb": 67,
+     "head": 175
+    },
+    {
+     "from": 133,
+     "to": null,
+     "dmg": 62.5,
+     "limb": 41.88,
+     "head": 109.38
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "patch",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "velocity": 664
+   },
+   "patched": [
+    {
+     "name": "Update 1.3.3.0",
+     "date": "2026-06-30",
+     "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-3-3-0",
+     "what": "Sniper sweet spot shortened from 120-175 m to 100-133 m"
+    }
+   ]
+  },
+  {
+   "id": "m2010-esr",
+   "name": "M2010 ESR",
+   "category": "Sniper Rifle",
+   "rpm": 43,
+   "velocity": 760,
+   "mag": 5,
+   "reload": 3.23,
+   "ads": 300,
+   "hipfire": 34,
+   "precision": 100,
+   "control": 17,
+   "mobility": 46,
+   "hsMult": 1.75,
+   "recoilV": 1.5,
+   "recoilH": 10,
+   "unlock": "Account rank 1",
+   "damage": [
+    {
+     "from": 0,
+     "to": 75,
+     "dmg": 80,
+     "limb": 53.6,
+     "head": 140
+    },
+    {
+     "from": 75,
+     "to": 100,
+     "dmg": 100,
+     "limb": 67,
+     "head": 175
+    },
+    {
+     "from": 100,
+     "to": null,
+     "dmg": 62.5,
+     "limb": 41.88,
+     "head": 109.38
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "patch",
+    "hsMult": "standard ammo"
+   },
+   "patched": [
+    {
+     "name": "Update 1.3.3.0",
+     "date": "2026-06-30",
+     "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-3-3-0",
+     "what": "Sniper sweet spot shortened from 75-120 m to 75-100 m"
+    }
+   ]
+  },
+  {
+   "id": "mini-scout",
+   "name": "Mini Scout",
+   "category": "Sniper Rifle",
+   "rpm": 47,
+   "velocity": 760,
+   "mag": 10,
+   "reload": 2.33,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 100,
+   "control": 28,
+   "mobility": 56,
+   "hsMult": 1.75,
+   "recoilV": 1,
+   "recoilH": 5,
+   "unlock": "Battle Pass · SOLDIERS OF FORTUNE",
+   "damage": [
+    {
+     "from": 0,
+     "to": 75,
+     "dmg": 80,
+     "limb": 53.6,
+     "head": 140
+    },
+    {
+     "from": 75,
+     "to": 150,
+     "dmg": 62.5,
+     "limb": 41.88,
+     "head": 109.38
+    },
+    {
+     "from": 150,
+     "to": null,
+     "dmg": 50,
+     "limb": 33.5,
+     "head": 87.5
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "patch",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "rpm": 51,
+    "velocity": 800
+   },
+   "patched": [
+    {
+     "name": "Update 2.1.2.0 (Season 5: Casino Heist)",
+     "date": "2026-11-10",
+     "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-2-1-2-0",
+     "what": "New third drop-off step at 150 m: 50 chest damage, and headshots no longer kill in one hit"
+    }
+   ]
+  },
+  {
+   "id": "psr",
+   "name": "PSR",
+   "category": "Sniper Rifle",
+   "rpm": 38,
+   "velocity": 680,
+   "mag": 10,
+   "reload": 3.35,
+   "ads": 433,
+   "hipfire": 29,
+   "precision": 100,
+   "control": 14,
+   "mobility": 38,
+   "hsMult": 1.75,
+   "recoilV": 1.8,
+   "recoilH": 12,
+   "unlock": "Challenge · DEADEYE 2",
+   "damage": [
+    {
+     "from": 0,
+     "to": 90,
+     "dmg": 80,
+     "limb": 53.6,
+     "head": 140
+    },
+    {
+     "from": 90,
+     "to": 120,
+     "dmg": 100,
+     "limb": 67,
+     "head": 175
+    },
+    {
+     "from": 120,
+     "to": null,
+     "dmg": 62.5,
+     "limb": 41.88,
+     "head": 109.38
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "patch",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "ads": 367
+   },
+   "patched": [
+    {
+     "name": "Update 1.3.3.0",
+     "date": "2026-06-30",
+     "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-3-3-0",
+     "what": "Sniper sweet spot shortened from 100-150 m to 90-120 m"
+    }
+   ]
+  },
+  {
+   "id": "sv-98",
+   "name": "SV-98",
+   "category": "Sniper Rifle",
+   "rpm": 38,
+   "velocity": 680,
+   "mag": 10,
+   "reload": 2.98,
+   "ads": 300,
+   "hipfire": 34,
+   "precision": 100,
+   "control": 22,
+   "mobility": 46,
+   "hsMult": 1.75,
+   "recoilV": 1.25,
+   "recoilH": 10,
+   "unlock": "Account rank 26",
+   "damage": [
+    {
+     "from": 0,
+     "to": 54,
+     "dmg": 80,
+     "limb": 53.6,
+     "head": 140
+    },
+    {
+     "from": 54,
+     "to": 75,
+     "dmg": 100,
+     "limb": 67,
+     "head": 175
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 62.5,
+     "limb": 41.88,
+     "head": 109.38
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "patch",
+    "hsMult": "standard ammo"
+   },
+   "patched": [
+    {
+     "name": "Update 1.3.3.0",
+     "date": "2026-06-30",
+     "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-3-3-0",
+     "what": "Sniper sweet spot shortened from 54-90 m to 54-75 m"
+    }
+   ]
+  },
+  {
+   "id": "18-5ks-k",
+   "name": "18.5KS-K",
+   "category": "Shotgun",
+   "rpm": 300,
+   "velocity": 400,
+   "mag": 8,
+   "reload": 2.75,
+   "ads": 200,
+   "hipfire": 40,
+   "precision": 14,
+   "control": 15,
+   "mobility": 60,
+   "hsMult": 1.0,
+   "recoilV": 1.69,
+   "recoilH": 12,
+   "unlock": "Challenge · POINT BLANK 2",
+   "damage": [
+    {
+     "from": 0,
+     "to": 16,
+     "dmg": 80,
+     "limb": 80,
+     "head": 80
+    },
+    {
+     "from": 16,
+     "to": 22,
+     "dmg": 44.8,
+     "limb": 44.8,
+     "head": 44.8
+    },
+    {
+     "from": 22,
+     "to": null,
+     "dmg": 32,
+     "limb": 32,
+     "head": 32
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "companion",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "db-12",
+   "name": "DB-12",
+   "category": "Shotgun",
+   "rpm": 150,
+   "velocity": 400,
+   "mag": 16,
+   "reload": 2.35,
+   "ads": 167,
+   "hipfire": 40,
+   "precision": 6,
+   "control": 9,
+   "mobility": 60,
+   "hsMult": 1.0,
+   "recoilV": 2.71,
+   "recoilH": 15,
+   "unlock": "Account rank 1",
+   "damage": [
+    {
+     "from": 0,
+     "to": 16,
+     "dmg": 80,
+     "limb": 80,
+     "head": 80
+    },
+    {
+     "from": 16,
+     "to": 22,
+     "dmg": 52.8,
+     "limb": 52.8,
+     "head": 52.8
+    },
+    {
+     "from": 22,
+     "to": null,
+     "dmg": 40,
+     "limb": 40,
+     "head": 40
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "companion",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "ads": 200
+   }
+  },
+  {
+   "id": "m1014",
+   "name": "M1014",
+   "category": "Shotgun",
+   "rpm": 200,
+   "velocity": 400,
+   "mag": 7,
+   "reload": 1.78,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 10,
+   "control": 10,
+   "mobility": 52,
+   "hsMult": 1.0,
+   "recoilV": 2.41,
+   "recoilH": 15,
+   "unlock": "Account rank 42",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 115.2,
+     "limb": 115.2,
+     "head": 115.2
+    },
+    {
+     "from": 9,
+     "to": 16,
+     "dmg": 80,
+     "limb": 80,
+     "head": 80
+    },
+    {
+     "from": 16,
+     "to": 22,
+     "dmg": 49.6,
+     "limb": 49.6,
+     "head": 49.6
+    },
+    {
+     "from": 22,
+     "to": null,
+     "dmg": 36.8,
+     "limb": 36.8,
+     "head": 36.8
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "companion",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m87a1",
+   "name": "M87A1",
+   "category": "Shotgun",
+   "rpm": 94,
+   "velocity": 400,
+   "mag": 8,
+   "reload": 1.33,
+   "ads": 250,
+   "hipfire": 40,
+   "precision": 10,
+   "control": 7,
+   "mobility": 52,
+   "hsMult": 1.0,
+   "recoilV": 3.61,
+   "recoilH": 12,
+   "unlock": "Account rank 1",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 134.4,
+     "limb": 134.4,
+     "head": 134.4
+    },
+    {
+     "from": 9,
+     "to": 16,
+     "dmg": 115.2,
+     "limb": 115.2,
+     "head": 115.2
+    },
+    {
+     "from": 16,
+     "to": 31,
+     "dmg": 89.6,
+     "limb": 89.6,
+     "head": 89.6
+    },
+    {
+     "from": 31,
+     "to": null,
+     "dmg": 60.8,
+     "limb": 60.8,
+     "head": 60.8
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "companion",
+    "hsMult": "standard ammo"
+   },
+   "battlefinityDiffers": {
+    "reload": 1.167
+   }
+  },
+  {
+   "id": "es-5-7",
+   "name": "ES 5.7",
+   "category": "Pistol",
+   "rpm": 450,
+   "velocity": 510,
+   "mag": 20,
+   "reload": 2.02,
+   "ads": 133,
+   "hipfire": 54,
+   "precision": 57,
+   "control": 28,
+   "mobility": 81,
+   "hsMult": 1.34,
+   "recoilV": 1,
+   "recoilH": 15,
+   "unlock": "Account rank 24",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 20,
+     "limb": 20,
+     "head": 26.8
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 17.8,
+     "limb": 17.8,
+     "head": 23.85
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 15,
+     "limb": 15,
+     "head": 20.1
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 14.3,
+     "limb": 14.3,
+     "head": 19.16
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.5,
+     "limb": 12.5,
+     "head": 16.75
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "ggh-22",
+   "name": "GGH-22",
+   "category": "Pistol",
+   "rpm": 360,
+   "velocity": 400,
+   "mag": 15,
+   "reload": 1.93,
+   "ads": 167,
+   "hipfire": 54,
+   "precision": 48,
+   "control": 18,
+   "mobility": 75,
+   "hsMult": 1.34,
+   "recoilV": 1.5,
+   "recoilH": 12,
+   "unlock": "Battle Pass · RECRUIT",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 25,
+     "limb": 25,
+     "head": 33.5
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 21.4,
+     "limb": 21.4,
+     "head": 28.68
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 17.8,
+     "limb": 17.8,
+     "head": 23.85
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 16.7,
+     "limb": 16.7,
+     "head": 22.38
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 14.3,
+     "limb": 14.3,
+     "head": 19.16
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m357-trait",
+   "name": "M357 Trait",
+   "category": "Pistol",
+   "rpm": 225,
+   "velocity": 410,
+   "mag": 8,
+   "reload": 3.07,
+   "ads": 167,
+   "hipfire": 54,
+   "precision": 27,
+   "control": 8,
+   "mobility": 73,
+   "hsMult": 1.5,
+   "recoilV": 3,
+   "recoilH": 15,
+   "unlock": "Challenge unlock",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 50,
+     "limb": 50,
+     "head": 75
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 37.5,
+     "limb": 37.5,
+     "head": 56.25
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 27.3,
+     "limb": 27.3,
+     "head": 40.95
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 25,
+     "limb": 25,
+     "head": 37.5
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 20,
+     "limb": 20,
+     "head": 30
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "companion",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m44",
+   "name": "M44",
+   "category": "Pistol",
+   "rpm": 163,
+   "velocity": 440,
+   "mag": 6,
+   "reload": 3.4,
+   "ads": 200,
+   "hipfire": 54,
+   "precision": 24,
+   "control": 5,
+   "mobility": 65,
+   "hsMult": 1.5,
+   "recoilV": 6,
+   "recoilH": 12,
+   "unlock": "Account rank 48",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 66.7,
+     "limb": 66.7,
+     "head": 100.05
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 60,
+     "limb": 60,
+     "head": 90
+    },
+    {
+     "from": 21,
+     "to": 75,
+     "dmg": 33.4,
+     "limb": 33.4,
+     "head": 50.1
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 25,
+     "limb": 25,
+     "head": 37.5
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "m45a1",
+   "name": "M45A1",
+   "category": "Pistol",
+   "rpm": 327,
+   "velocity": 336,
+   "mag": 7,
+   "reload": 1.87,
+   "ads": 167,
+   "hipfire": 54,
+   "precision": 54,
+   "control": 15,
+   "mobility": 75,
+   "hsMult": 1.34,
+   "recoilV": 1.67,
+   "recoilH": 12,
+   "unlock": "Account rank 39",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 33.4,
+     "limb": 33.4,
+     "head": 44.76
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 25,
+     "limb": 25,
+     "head": 33.5
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 20,
+     "limb": 20,
+     "head": 26.8
+    },
+    {
+     "from": 36,
+     "to": 54,
+     "dmg": 16.7,
+     "limb": 16.7,
+     "head": 22.38
+    },
+    {
+     "from": 54,
+     "to": 75,
+     "dmg": 14.3,
+     "limb": 14.3,
+     "head": 19.16
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.5,
+     "limb": 12.5,
+     "head": 16.75
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "p18",
+   "name": "P18",
+   "category": "Pistol",
+   "rpm": 400,
+   "velocity": 350,
+   "mag": 17,
+   "reload": 1.93,
+   "ads": 167,
+   "hipfire": 54,
+   "precision": 49,
+   "control": 23,
+   "mobility": 75,
+   "hsMult": 1.34,
+   "recoilV": 1.2,
+   "recoilH": 15,
+   "unlock": "Account rank 1",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 25,
+     "limb": 25,
+     "head": 33.5
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 20,
+     "limb": 20,
+     "head": 26.8
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 16.7,
+     "limb": 16.7,
+     "head": 22.38
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 14.3,
+     "limb": 14.3,
+     "head": 19.16
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 12.5,
+     "limb": 12.5,
+     "head": 16.75
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "merged",
+    "hsMult": "standard ammo"
+   }
+  },
+  {
+   "id": "vz-61",
+   "name": "vz. 61",
+   "category": "Pistol",
+   "rpm": 818,
+   "velocity": 313,
+   "mag": 10,
+   "reload": 2.13,
+   "ads": 167,
+   "hipfire": 47,
+   "precision": 61,
+   "control": 57,
+   "mobility": 69,
+   "hsMult": 1.4,
+   "recoilV": 0.51,
+   "recoilH": 18.4,
+   "unlock": "Available by default",
+   "damage": [
+    {
+     "from": 0,
+     "to": 9,
+     "dmg": 17.2,
+     "limb": 14.4,
+     "head": 24.08
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "dmg": 15,
+     "limb": 12.6,
+     "head": 21
+    },
+    {
+     "from": 21,
+     "to": 36,
+     "dmg": 13.1,
+     "limb": 11,
+     "head": 18.34
+    },
+    {
+     "from": 36,
+     "to": 75,
+     "dmg": 12.9,
+     "limb": 10.8,
+     "head": 18.06
+    },
+    {
+     "from": 75,
+     "to": null,
+     "dmg": 11.2,
+     "limb": 9.4,
+     "head": 15.68
+    }
+   ],
+   "source": "companion",
+   "fieldSource": {
+    "rpm": "companion",
+    "velocity": "companion",
+    "mag": "companion",
+    "reload": "companion",
+    "ads": "companion",
+    "hipfire": "companion",
+    "precision": "companion",
+    "control": "companion",
+    "mobility": "companion",
+    "damage": "companion",
+    "hsMult": "standard ammo"
+   }
+  }
+ ]
+}

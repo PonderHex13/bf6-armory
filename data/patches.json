@@ -1,0 +1,94 @@
+{
+ "_doc": "Balance changes applied on top of the scraped data by tools/build_data.py, in order. Use this when an official patch changes a stat the sources haven't caught up with yet. Keys under 'changes' are weapon ids; fields replace the scraped values ('damage' replaces the whole band list, chest damage per band; limb/head are derived from the class multipliers unless given).",
+ "season": "Season 5",
+ "newWeapons": {
+  "note": "Weapons added in Season 5",
+  "ids": ["mk-24", "rspr", "z84m", "elr-40", "nsw4"]
+ },
+ "patches": [
+  {
+   "name": "Update 1.3.3.0",
+   "date": "2026-06-30",
+   "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-3-3-0",
+   "changes": {
+    "m2010-esr": {
+     "_why": "Sniper sweet spot shortened from 75-120 m to 75-100 m",
+     "damage": [
+      {"from": 0, "to": 75, "dmg": 80},
+      {"from": 75, "to": 100, "dmg": 100},
+      {"from": 100, "to": null, "dmg": 62.5}
+     ]
+    },
+    "sv-98": {
+     "_why": "Sniper sweet spot shortened from 54-90 m to 54-75 m",
+     "damage": [
+      {"from": 0, "to": 54, "dmg": 80},
+      {"from": 54, "to": 75, "dmg": 100},
+      {"from": 75, "to": null, "dmg": 62.5}
+     ]
+    },
+    "psr": {
+     "_why": "Sniper sweet spot shortened from 100-150 m to 90-120 m",
+     "damage": [
+      {"from": 0, "to": 90, "dmg": 80},
+      {"from": 90, "to": 120, "dmg": 100},
+      {"from": 120, "to": null, "dmg": 62.5}
+     ]
+    },
+    "l115": {
+     "_why": "Sniper sweet spot shortened from 120-175 m to 100-133 m",
+     "damage": [
+      {"from": 0, "to": 100, "dmg": 80},
+      {"from": 100, "to": 133, "dmg": 100},
+      {"from": 133, "to": null, "dmg": 62.5}
+     ]
+    }
+   }
+  },
+  {
+   "name": "Update 1.4.3.0",
+   "date": "2026-09-15",
+   "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-1-4-3-0",
+   "changes": {
+    "interdictor": {
+     "_why": "Minimum damage 62 to 80, limb damage now matches chest, sweet spot 120-160 m with damage cut from 150 to 100",
+     "damage": [
+      {"from": 0, "to": 120, "dmg": 80, "limb": 80},
+      {"from": 120, "to": 160, "dmg": 100, "limb": 100},
+      {"from": 160, "to": null, "dmg": 80, "limb": 80}
+     ]
+    }
+   }
+  },
+  {
+   "name": "Update 2.1.2.0 (Season 5: Casino Heist)",
+   "date": "2026-11-10",
+   "url": "https://www.ea.com/games/battlefield/battlefield-6/news/battlefield-6-game-update-2-1-2-0",
+   "changes": {
+    "scw-10": {
+     "_why": "New drop-off step at 55 m (14.3 chest from 55-75 m) and a damage floor of 12.76 beyond 75 m",
+     "damage": [
+      {"from": 0, "to": 9, "dmg": 35, "limb": 29.8, "head": 49.3},
+      {"from": 9, "to": 21, "dmg": 26, "limb": 21.8, "head": 36.3},
+      {"from": 21, "to": 36, "dmg": 20.6, "limb": 17.3, "head": 29},
+      {"from": 36, "to": 55, "dmg": 17.2, "limb": 14.4, "head": 24},
+      {"from": 55, "to": 75, "dmg": 14.3, "limb": 12, "head": 20},
+      {"from": 75, "to": null, "dmg": 12.76, "limb": 10.7, "head": 17.9}
+     ]
+    },
+    "mini-scout": {
+     "_why": "New third drop-off step at 150 m: 50 chest damage, and headshots no longer kill in one hit",
+     "damage": [
+      {"from": 0, "to": 75, "dmg": 80},
+      {"from": 75, "to": 150, "dmg": 62.5},
+      {"from": 150, "to": null, "dmg": 50}
+     ]
+    },
+    "grt-bc": {
+     "_why": "Base ADS speed one tier faster (200 to 167 ms, which matches Battlefinity)",
+     "ads": 167
+    }
+   }
+  }
+ ]
+}

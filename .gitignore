@@ -1,0 +1,6 @@
+.agents
+.codex
+.cache/
+__pycache__/
+.venv/
+.screenshots/

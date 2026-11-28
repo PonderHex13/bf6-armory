@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BF6 Armory — Battlefield 6 Weapon Stats</title>
+  <meta name="description" content="Every Battlefield 6 multiplayer weapon: damage dropoff, time to kill, fire rate, velocity. Compare up to 6 guns.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1b0d03" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 8l7-4 7 4"/><path d="M5 14l7-4 7 4"/><path d="M5 20l7-4 7 4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>BF6 <span>Armory</span></h1>
+        <p class="muted">Battlefield 6 multiplayer weapon stats · <span id="count">—</span> weapons</p>
+      </div>
+      <span class="pill" id="season" hidden></span>
+    </header>
+
+    <section class="card compare" aria-labelledby="cmpTitle">
+      <div class="row">
+        <h2 id="cmpTitle">Compare</h2>
+        <div class="chart-ctl">
+          <div class="seg" role="group" aria-label="Hit zone">
+            <button type="button" data-zone="chest" aria-pressed="true">Chest</button>
+            <button type="button" data-zone="limb" aria-pressed="false" title="Stomach and limbs">Limbs</button>
+            <button type="button" data-zone="head" aria-pressed="false">Head</button>
+          </div>
+          <div class="ctl-group" id="accCtl">
+            <span class="ctl-label" id="accLabel">Hits</span>
+            <div class="seg" role="group" aria-labelledby="accLabel" title="Share of shots that hit">
+              <button type="button" data-acc="10" aria-pressed="false">10%</button>
+              <button type="button" data-acc="25" aria-pressed="false">25%</button>
+              <button type="button" data-acc="50" aria-pressed="false">50%</button>
+              <button type="button" data-acc="100" aria-pressed="true">100%</button>
+            </div>
+          </div>
+          <div class="seg" role="group" aria-label="Chart">
+            <button type="button" data-chart="ttk" aria-pressed="true">Time to kill</button>
+            <button type="button" data-chart="dmg" aria-pressed="false">Damage</button>
+          </div>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <p class="zone-note" id="zoneNote" hidden></p>
+      <p class="empty" id="cmpEmpty" hidden>Add weapons with <b>＋</b> in the table below (up to 6).</p>
+      <div class="chart" id="chart"></div>
+      <div class="cmp-stats" id="cmpStats"></div>
+    </section>
+
+    <section aria-labelledby="allTitle">
+      <div class="row arsenal-head"><h2 id="allTitle">Arsenal</h2></div>
+      <div class="row filters">
+        <div class="tabs" id="cats"></div>
+        <div class="filter-inputs">
+          <input id="q" type="search" placeholder="Search…" aria-label="Search weapons" autocomplete="off">
+          <select id="sortSel" class="phone-only" aria-label="Sort weapons"></select>
+        </div>
+      </div>
+      <div class="card table-scroll">
+        <table class="wtable" id="wtable"><thead></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <footer class="notes">
+      <p>TTK is the time to kill a 100 HP target with no attachments, hitting the zone you pick (chest, stomach/limbs or head; headshots use the standard-ammo multiplier, as headshot ammo types raise it), first shot at 0 ms. With a hit rate below 100%, it assumes that share of shots hits (so 4 hits at 50% takes 8 shots) and adds a reload whenever the magazine runs out. It ignores bullet travel time. Since Update 1.3.3.0, stomach and limb hits do less damage (×0.84 automatics, ×0.91 DMRs, ×0.67 snipers), so they often need one more shot; open a weapon to see them. Shotgun damage assumes every pellet hits.</p>
+      <p>Data: <span id="sources"></span>, plus Season 5 patch-note changes on top. <span class="badge">NEW</span> weapons were added this season and aren't in the game-file data yet, so their numbers come from Battlefinity.</p>
+      <p>Fan-made, not affiliated with EA or Battlefield Studios.</p>
+    </footer>
+  </main>
+  <div class="tooltip" id="tip" hidden></div>
+  <script src="assets/app.js" type="module"></script>
+</body>
+</html>
