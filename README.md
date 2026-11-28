@@ -15,7 +15,7 @@ You need a local server because browsers block `fetch()` of `data/weapons.json` 
 
 ## Deploy
 
-The site is published with GitHub Pages from the public GitHub mirror. In the GitHub repo, go to **Settings → Pages → Deploy from a branch → `main` / `(root)`**. `.nojekyll` tells GitHub to serve the files as they are. Any other static host also works: upload `index.html`, `assets/` and `data/`.
+The site is published with GitHub Pages from the public GitHub mirror. In the GitHub repo, go to **Settings → Pages → Deploy from a branch → `master` / `(root)`**. `.nojekyll` tells GitHub to serve the files as they are. Any other static host also works: upload `index.html`, `assets/` and `data/`.
 
 ## Checking the page in a browser
 
