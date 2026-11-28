@@ -291,3 +291,7 @@ h2::before { content: ""; width: 3px; height: 14px; border-radius: 2px; backgrou
 .clear-btn:hover { color: var(--accent-hi); border-color: var(--accent-line); background: var(--accent-soft); }
 
 .chart text.chart-hint { fill: var(--text-2); font-size: 14px; }
+
+/* source confirmation marks in the weapon details */
+.conf { font-size: 11px; font-weight: 700; color: var(--text-3); cursor: help; white-space: nowrap; }
+.conf.unconf { color: var(--accent-hi); font-weight: 600; }

@@ -1,9 +1,15 @@
 {
- "_doc": "Balance changes applied on top of the scraped data by tools/build_data.py, in order. Use this when an official patch changes a stat the sources haven't caught up with yet. Keys under 'changes' are weapon ids; fields replace the scraped values ('damage' replaces the whole band list, chest damage per band; limb/head are derived from the class multipliers unless given).",
+ "_doc": "Numbers from official EA patch notes. tools/build_data.py counts each one as a source ('EA patch notes'): a matching value confirms the game data, a different one shows as an alternative. Keys under 'changes' are weapon ids; 'damage' bands are matched by start distance and value.",
  "season": "Season 5",
  "newWeapons": {
   "note": "Weapons added in Season 5",
-  "ids": ["mk-24", "rspr", "z84m", "elr-40", "nsw4"]
+  "ids": [
+   "mk-24",
+   "rspr",
+   "z84m",
+   "elr-40",
+   "nsw4"
+  ]
  },
  "patches": [
   {
@@ -14,34 +20,224 @@
     "m2010-esr": {
      "_why": "Sniper sweet spot shortened from 75-120 m to 75-100 m",
      "damage": [
-      {"from": 0, "to": 75, "dmg": 80},
-      {"from": 75, "to": 100, "dmg": 100},
-      {"from": 100, "to": null, "dmg": 62.5}
-     ]
+      {
+       "from": 0,
+       "to": 75,
+       "dmg": 80
+      },
+      {
+       "from": 75,
+       "to": 100,
+       "dmg": 100
+      },
+      {
+       "from": 100,
+       "to": null,
+       "dmg": 62.5
+      }
+     ],
+     "velocity": 760
     },
     "sv-98": {
      "_why": "Sniper sweet spot shortened from 54-90 m to 54-75 m",
      "damage": [
-      {"from": 0, "to": 54, "dmg": 80},
-      {"from": 54, "to": 75, "dmg": 100},
-      {"from": 75, "to": null, "dmg": 62.5}
-     ]
+      {
+       "from": 0,
+       "to": 54,
+       "dmg": 80
+      },
+      {
+       "from": 54,
+       "to": 75,
+       "dmg": 100
+      },
+      {
+       "from": 75,
+       "to": null,
+       "dmg": 62.5
+      }
+     ],
+     "velocity": 680
     },
     "psr": {
      "_why": "Sniper sweet spot shortened from 100-150 m to 90-120 m",
      "damage": [
-      {"from": 0, "to": 90, "dmg": 80},
-      {"from": 90, "to": 120, "dmg": 100},
-      {"from": 120, "to": null, "dmg": 62.5}
-     ]
+      {
+       "from": 0,
+       "to": 90,
+       "dmg": 80
+      },
+      {
+       "from": 90,
+       "to": 120,
+       "dmg": 100
+      },
+      {
+       "from": 120,
+       "to": null,
+       "dmg": 62.5
+      }
+     ],
+     "velocity": 680
     },
     "l115": {
      "_why": "Sniper sweet spot shortened from 120-175 m to 100-133 m",
      "damage": [
-      {"from": 0, "to": 100, "dmg": 80},
-      {"from": 100, "to": 133, "dmg": 100},
-      {"from": 133, "to": null, "dmg": 62.5}
-     ]
+      {
+       "from": 0,
+       "to": 100,
+       "dmg": 80
+      },
+      {
+       "from": 100,
+       "to": 133,
+       "dmg": 100
+      },
+      {
+       "from": 133,
+       "to": null,
+       "dmg": 62.5
+      }
+     ],
+     "velocity": 664
+    },
+    "es-5-7": {
+     "velocity": 510
+    },
+    "lmr27": {
+     "velocity": 800
+    },
+    "scw-10": {
+     "velocity": 398
+    },
+    "sg-553r": {
+     "velocity": 483
+    },
+    "tr-7": {
+     "velocity": 604
+    },
+    "nvo-228e": {
+     "velocity": 626
+    },
+    "m417-a2": {
+     "velocity": 560
+    },
+    "m121-a2": {
+     "velocity": 560
+    },
+    "cz3a1": {
+     "velocity": 336
+    },
+    "m240l": {
+     "velocity": 590
+    },
+    "m4a1": {
+     "velocity": 590
+    },
+    "vcr-2": {
+     "velocity": 660
+    },
+    "sor-300sc": {
+     "velocity": 528
+    },
+    "grt-bc": {
+     "velocity": 563
+    },
+    "rpkm": {
+     "velocity": 630
+    },
+    "m123k": {
+     "velocity": 630
+    },
+    "m433": {
+     "velocity": 630
+    },
+    "sgx": {
+     "velocity": 378
+    },
+    "qbz-192": {
+     "velocity": 608
+    },
+    "drs-iar": {
+     "velocity": 680
+    },
+    "m-60": {
+     "velocity": 680
+    },
+    "ak4d": {
+     "velocity": 680
+    },
+    "pw5a3": {
+     "velocity": 408
+    },
+    "m16a4": {
+     "velocity": 680
+    },
+    "svk-8-6": {
+     "velocity": 680
+    },
+    "l110": {
+     "velocity": 740
+    },
+    "b36a4": {
+     "velocity": 740
+    },
+    "m277": {
+     "velocity": 592
+    },
+    "pp-19": {
+     "velocity": 444
+    },
+    "m39-emr": {
+     "velocity": 760
+    },
+    "svdm": {
+     "velocity": 760
+    },
+    "grt-cps": {
+     "velocity": 760
+    },
+    "mini-scout": {
+     "velocity": 760
+    },
+    "m250": {
+     "velocity": 724
+    },
+    "kord-6p67": {
+     "velocity": 724
+    },
+    "usg-90": {
+     "velocity": 543
+    },
+    "sl9": {
+     "velocity": 486
+    },
+    "l85a3": {
+     "velocity": 778
+    },
+    "umg-40": {
+     "velocity": 467
+    },
+    "sor-556-mk2": {
+     "velocity": 768
+    },
+    "pw7a2": {
+     "velocity": 576
+    },
+    "vz-61": {
+     "velocity": 313
+    },
+    "ak-205": {
+     "velocity": 708
+    },
+    "kts100-mk8": {
+     "velocity": 808
+    },
+    "rpk-74m": {
+     "velocity": 808
+    },
+    "kv9": {
+     "velocity": 362
     }
    }
   },
@@ -53,10 +249,26 @@
     "interdictor": {
      "_why": "Minimum damage 62 to 80, limb damage now matches chest, sweet spot 120-160 m with damage cut from 150 to 100",
      "damage": [
-      {"from": 0, "to": 120, "dmg": 80, "limb": 80},
-      {"from": 120, "to": 160, "dmg": 100, "limb": 100},
-      {"from": 160, "to": null, "dmg": 80, "limb": 80}
-     ]
+      {
+       "from": 0,
+       "to": 120,
+       "dmg": 80,
+       "limb": 80
+      },
+      {
+       "from": 120,
+       "to": 160,
+       "dmg": 100,
+       "limb": 100
+      },
+      {
+       "from": 160,
+       "to": null,
+       "dmg": 80,
+       "limb": 80
+      }
+     ],
+     "limbMult": 1
     }
    }
   },
@@ -68,20 +280,68 @@
     "scw-10": {
      "_why": "New drop-off step at 55 m (14.3 chest from 55-75 m) and a damage floor of 12.76 beyond 75 m",
      "damage": [
-      {"from": 0, "to": 9, "dmg": 35, "limb": 29.8, "head": 49.3},
-      {"from": 9, "to": 21, "dmg": 26, "limb": 21.8, "head": 36.3},
-      {"from": 21, "to": 36, "dmg": 20.6, "limb": 17.3, "head": 29},
-      {"from": 36, "to": 55, "dmg": 17.2, "limb": 14.4, "head": 24},
-      {"from": 55, "to": 75, "dmg": 14.3, "limb": 12, "head": 20},
-      {"from": 75, "to": null, "dmg": 12.76, "limb": 10.7, "head": 17.9}
+      {
+       "from": 0,
+       "to": 9,
+       "dmg": 35,
+       "limb": 29.8,
+       "head": 49.3
+      },
+      {
+       "from": 9,
+       "to": 21,
+       "dmg": 26,
+       "limb": 21.8,
+       "head": 36.3
+      },
+      {
+       "from": 21,
+       "to": 36,
+       "dmg": 20.6,
+       "limb": 17.3,
+       "head": 29
+      },
+      {
+       "from": 36,
+       "to": 55,
+       "dmg": 17.2,
+       "limb": 14.4,
+       "head": 24
+      },
+      {
+       "from": 55,
+       "to": 75,
+       "dmg": 14.3,
+       "limb": 12,
+       "head": 20
+      },
+      {
+       "from": 75,
+       "to": null,
+       "dmg": 12.76,
+       "limb": 10.7,
+       "head": 17.9
+      }
      ]
     },
     "mini-scout": {
      "_why": "New third drop-off step at 150 m: 50 chest damage, and headshots no longer kill in one hit",
      "damage": [
-      {"from": 0, "to": 75, "dmg": 80},
-      {"from": 75, "to": 150, "dmg": 62.5},
-      {"from": 150, "to": null, "dmg": 50}
+      {
+       "from": 0,
+       "to": 75,
+       "dmg": 80
+      },
+      {
+       "from": 75,
+       "to": 150,
+       "dmg": 62.5
+      },
+      {
+       "from": 150,
+       "to": null,
+       "dmg": 50
+      }
      ]
     },
     "grt-bc": {

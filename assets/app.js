@@ -33,7 +33,9 @@ const svg = (tag, attrs = {}) => {
 // ---------------------------------------------------------------- math
 
 const band = (w, d) => w.damage?.find((b) => d >= b.from && (b.to == null || d < b.to)) ?? null;
-const dmgAt = (w, d) => band(w, d)?.dmg ?? null;
+// Chest damage inside a band at distance d; ramps (dmg -> dmgEnd) are linear.
+const bandDmg = (b, d) => (b.dmgEnd != null && b.to != null ? b.dmg + ((b.dmgEnd - b.dmg) * (d - b.from)) / (b.to - b.from) : b.dmg);
+const dmgAt = (w, d) => { const b = band(w, d); return b ? bandDmg(b, d) : null; };
 const stkOf = (dmg) => Math.ceil(100 / dmg - 1e-6);
 const ttkOf = (w, dmg) => (dmg == null || !w.rpm ? null : ((stkOf(dmg) - 1) * 60000) / w.rpm);
 const ttkAt = (w, d) => ttkOf(w, dmgAt(w, d));
@@ -46,11 +48,19 @@ function ttkAcc(w, dmg, acc = 100) {
   return ((shots - 1) * 60000) / w.rpm + reloads * (w.reload ?? 0) * 1000;
 }
 const ACC_OPTIONS = [10, 25, 50, 100];
-// Hit zone: which damage value of a band to use (bands hold chest `dmg`, `limb` and `head`).
+// Hit zone: chest damage times the weapon's limb or headshot multiplier.
 const ZONES = { chest: "Chest", limb: "Limbs", head: "Head" };
-const zoneDmg = (b, zone = state.zone) => (b == null ? null : zone === "chest" ? b.dmg : b[zone] ?? b.dmg);
-const zoneDmgAt = (w, d) => zoneDmg(band(w, d));
+const zoneMult = (w, zone = state.zone) => (zone === "head" ? w.hsMult ?? 1 : zone === "limb" ? w.limbMult ?? 1 : 1);
+const zoneDmgAt = (w, d) => { const v = dmgAt(w, d); return v == null ? null : v * zoneMult(w); };
+// Sweet spots: constant bands at the weapon's peak damage that hit harder than at close range.
+const sweetSpots = (w) => {
+  const a = w.damage ?? [];
+  if (!a.length) return [];
+  const peak = Math.max(...a.map((b) => Math.max(b.dmg, b.dmgEnd ?? b.dmg)));
+  return peak > a[0].dmg ? a.filter((b) => b.dmgEnd == null && b.dmg === peak) : [];
+};
 
+const magText = (w) => (w.mag == null ? "—" : `${w.mag}${w.chamber ? `+${w.chamber}` : ""}`);
 const fmt = {
   ms: (v) => (v == null ? "—" : `${Math.round(v)} ms`),
   ttk: (v) => (v == null ? "—" : v === 0 ? "1 shot" : `${Math.round(v)} ms`),
@@ -58,13 +68,14 @@ const fmt = {
 };
 const dmgRange = (w) => {
   if (!w.damage) return "—";
-  const a = w.damage[0].dmg, b = w.damage[w.damage.length - 1].dmg;
+  const last = w.damage[w.damage.length - 1];
+  const a = w.damage[0].dmg, b = last.dmgEnd ?? last.dmg;
   return a === b ? fmt.num(a) : `${fmt.num(a)} → ${fmt.num(b)}`;
 };
 
 // ---------------------------------------------------------------- state
 
-const state = { weapons: [], byId: new Map(), cat: "All", q: "", sort: { key: null, dir: 1 }, cmp: [], chart: "ttk", open: null, focus: null, acc: 100, zone: "chest" };
+const state = { weapons: [], byId: new Map(), cat: "All", q: "", sort: { key: null, dir: 1 }, cmp: [], chart: "ttk", open: null, focus: null, acc: 100, zone: "chest", sourceNames: {} };
 
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
@@ -102,7 +113,7 @@ const COLS = [
   { key: "ttk0", label: "TTK close", get: (w) => ttkAt(w, 0), dir: 1, cell: (w) => fmt.ttk(ttkAt(w, 0)) },
   { key: "ttkf", label: `TTK ${FAR} m`, get: (w) => ttkAt(w, FAR), dir: 1, cell: (w) => fmt.ttk(ttkAt(w, FAR)) },
   { key: "velocity", label: "Velocity", get: (w) => w.velocity, dir: -1, cell: (w) => fmt.num(w.velocity, " m/s") },
-  { key: "mag", label: "Mag", get: (w) => w.mag, dir: -1, cell: (w) => fmt.num(w.mag) },
+  { key: "mag", label: "Mag", get: (w) => w.mag, dir: -1, cell: (w) => magText(w) },
   { key: "ads", label: "ADS", get: (w) => w.ads, dir: 1, cell: (w) => fmt.ms(w.ads) },
 ];
 
@@ -187,50 +198,59 @@ function renderTable() {
   $("#wtable tbody").replaceChildren(...rows);
 }
 
-const DIFF_LABEL = {
-  hs: (v) => `headshot ×${v}`, rpm: (v) => `${v} rpm`, velocity: (v) => `${v} m/s velocity`,
-  ads: (v) => `${v} ms ADS`, reload: (v) => `${v} s reload`, mag: (v) => `a ${v}-round magazine`,
-};
+// "✓3" when several independent sources agree, "unconfirmed" when only one does.
+function confirmMark(srcs, alt) {
+  const names = (srcs ?? []).map((k) => state.sourceNames[k] ?? k);
+  const others = Object.entries(alt ?? {}).map(([k, v]) => `${state.sourceNames[k] ?? k} lists ${v}`);
+  const title = [names.length ? `Confirmed by: ${names.join(", ")}` : "", ...others].filter(Boolean).join("\n");
+  if (names.length >= 2) return el("span", { class: "conf", title }, `✓${names.length}`);
+  return el("span", { class: "conf unconf", title: title || "Only one source" }, "unconfirmed");
+}
 
 function detail(w) {
   let dmgTable;
   if (w.damage) {
-    const zone = (dmg) => el("td", { title: `${fmt.num(dmg)} damage per hit` },
-      fmt.ttk(ttkOf(w, dmg)), el("span", { class: "stk" }, ` ${stkOf(dmg)}×`));
+    // Time to kill for one zone over a band; ramps show the range from start to end.
+    const zoneCell = (b, mult) => {
+      const d0 = b.dmg * mult, d1 = (b.dmgEnd ?? b.dmg) * mult;
+      const s0 = stkOf(d0), s1 = stkOf(d1);
+      const t0 = ttkOf(w, d0), t1 = ttkOf(w, d1);
+      const ttk = s0 === s1 ? fmt.ttk(t0) : `${fmt.ttk(Math.min(t0, t1))}–${fmt.ttk(Math.max(t0, t1))}`;
+      const shots = s0 === s1 ? `${s0}×` : `${Math.min(s0, s1)}–${Math.max(s0, s1)}×`;
+      return el("td", { title: `${fmt.num(d0)}${b.dmgEnd != null ? ` → ${fmt.num(d1)}` : ""} damage per hit` }, ttk, el("span", { class: "stk" }, ` ${shots}`));
+    };
     dmgTable = el("table", {},
-      el("tr", {}, ...["Range", "Damage", "Chest", "Stomach / limbs", "Head"].map((h) => el("th", {}, h))),
+      el("tr", {}, ...["Range", "Damage", "Chest", "Stomach / limbs", "Head", ""].map((h) => el("th", {}, h))),
       ...w.damage.map((b) => el("tr", {},
         el("td", {}, b.to == null ? `${b.from}+ m` : `${b.from}–${b.to} m`),
-        el("td", {}, fmt.num(b.dmg)),
-        zone(b.dmg), zone(b.limb ?? b.dmg), zone(b.head ?? b.dmg))));
+        el("td", {}, b.dmgEnd != null ? `${fmt.num(b.dmg)} → ${fmt.num(b.dmgEnd)}` : fmt.num(b.dmg)),
+        zoneCell(b, 1), zoneCell(b, w.limbMult ?? 1), zoneCell(b, w.hsMult ?? 1),
+        el("td", {}, confirmMark(b.src, null)))));
   } else {
     dmgTable = el("p", { class: "muted" }, "Damage by range hasn't been published for this weapon yet.");
   }
-  const diff = w.battlefinityDiffers ?? {};
-  const stat = (label, key, val) => [
-    el("dt", {}, label),
-    el("dd", { title: key in diff ? `Battlefinity lists ${diff[key]}` : null }, val, key in diff ? " *" : ""),
-  ];
+  const stat = (label, key, val) => [el("dt", {}, label), el("dd", {}, val, " ", key ? confirmMark(w.sources?.[key], w.alt?.[key]) : "")];
   const stats = el("dl", {},
     stat("Fire rate", "rpm", fmt.num(w.rpm, " rpm")),
     stat("Velocity", "velocity", fmt.num(w.velocity, " m/s")),
-    stat("Magazine", "mag", fmt.num(w.mag)),
-    stat("Reload", "reload", fmt.num(w.reload, " s")),
+    stat("Magazine", "mag", magText(w)),
+    stat("Reload", "reload", `${fmt.num(w.reload, " s")}${w.reloadEmpty ? ` (empty ${fmt.num(w.reloadEmpty, " s")})` : ""}`),
     stat("ADS", "ads", fmt.ms(w.ads)),
-    stat("Headshot", "hs", w.hsMult ? `×${w.hsMult} standard ammo${w.hsUnverified ? " (unverified)" : ""}` : "—"),
-    w.recoilV != null && stat("Recoil (V / H)", "recoil", `${w.recoilV} / ${w.recoilH}`),
-    w.unlock && stat("Unlock", "unlock", w.unlock));
-  const diffs = Object.entries(diff);
+    stat("Headshot", "hsMult", w.hsMult ? `×${w.hsMult}` : "—"),
+    stat("Limbs", "limbMult", w.limbMult ? `×${w.limbMult}` : "—"),
+    w.recoilV != null && stat("Recoil (V / H)", null, `${w.recoilV} / ${w.recoilH}`),
+    w.unlock && stat("Unlock", null, w.unlock));
+  const disputes = (w.damage ?? []).flatMap((b) => (b.disputed ?? []).map((n) =>
+    `${state.sourceNames[n.source] ?? n.source} measured ${n.measured.map(([d, v]) => `${v} at ${d} m`).join(", ")}`));
   return el("div", { class: "detail" },
     el("div", { class: "detail-grid" },
       el("div", {}, el("h3", {}, "Damage by range"), dmgTable),
       el("div", {}, el("h3", {}, "Stats"), stats)),
     el("p", { class: "src" },
-      `Stats: ${w.source === "companion" ? "game files (Battlefield Companion)" : "Battlefinity"}. ` +
-        `Damage: ${{ merged: "Battlefinity values at game-file distances", battlefinity: "Battlefinity", companion: "Battlefield Companion", patch: "patch notes" }[w.fieldSource.damage] ?? "not published"}.`,
-      ...(w.patched ?? []).flatMap((p) => [" Updated for ", el("a", { href: p.url, rel: "noopener" }, p.name), p.what ? `: ${p.what}.` : "."]),
-      diffs.length ? ` * Battlefinity lists ${diffs.map(([k, v]) => DIFF_LABEL[k]?.(v) ?? `${k} ${v}`).join(", ")}.` : "",
-      w.category === "Shotgun" ? " Damage assumes all pellets hit." : ""));
+      "✓ = number of independent sources that agree; hover for which. ",
+      "Headshots assume standard ammo.",
+      w.category === "Shotgun" ? " Damage assumes every pellet hits." : "",
+      disputes.length ? ` Disputed: ${disputes.join("; ")}.` : ""));
 }
 
 // ---------------------------------------------------------------- compare
@@ -256,7 +276,7 @@ function renderCompare() {
     el("span", { class: "swatch", style: `background:${colorOf(w.id)}` }), w.name,
     el("button", { class: "x", type: "button", "aria-label": `Remove ${w.name}`, onclick: () => toggleCmp(w.id) }, "×"))));
   // Say so when the chosen hit zone changes nothing for a weapon (e.g. shotguns: x1 headshots, no limb cut).
-  const same = state.zone === "chest" ? [] : ws.filter((w) => w.damage?.every((b) => zoneDmg(b) === b.dmg));
+  const same = state.zone === "chest" ? [] : ws.filter((w) => w.damage && zoneMult(w) === 1);
   $("#zoneNote").hidden = !same.length;
   $("#zoneNote").textContent = same.length
     ? `${state.zone === "head" ? "No headshot bonus" : "No reduced limb damage"}: ${same.map((w) => w.name).join(", ")}`
@@ -314,13 +334,7 @@ function niceMax(v) {
 function drawChart(ws) {
   const box = $("#chart");
   const W = box.clientWidth, H = box.clientHeight;
-  // A sweet spot is a band that hits harder than the band before it (sniper rifles).
-  const spots = [];
-  for (const w of ws) {
-    (w.damage ?? []).forEach((b, i, a) => {
-      if (i > 0 && b.dmg > a[i - 1].dmg) spots.push({ w, from: b.from, to: b.to, color: colorOf(w.id) });
-    });
-  }
+  const spots = ws.flatMap((w) => sweetSpots(w).map((b) => ({ w, from: b.from, to: b.to, color: colorOf(w.id) })));
   const LANE = 7; // one thin row per sweet spot above the plot, so they never overlap
   const m = { l: 52, r: 12, t: 10 + (spots.length ? spots.length * LANE + 6 : 0), b: 28 };
   spots.forEach((sp, i) => (sp.lane = 8 + i * LANE));
@@ -331,28 +345,37 @@ function drawChart(ws) {
   // Distance axis: 25% past the last drop-off of any selected weapon, rounded up; 50-300 m.
   const xMax = ws.length ? Math.min(300, Math.max(50, niceMax(lastBreak * 1.25))) : 100;
   const isTtk = state.chart === "ttk";
-  const isSweet = (w, b) => { const a = w.damage, i = a.indexOf(b); return i > 0 && b.dmg > a[i - 1].dmg; };
-  // Lines stay straight through sweet spots (the bars above the plot mark them):
-  // a sweet-spot band is drawn with the damage of the band before it.
-  const lineDmg = (w, b) => {
-    const a = w.damage;
-    let i = a.indexOf(b);
-    while (i > 0 && isSweet(w, a[i])) i--;
-    return zoneDmg(a[i]);
-  };
-  const lineVal = (w, b) => (isTtk ? ttkAcc(w, lineDmg(w, b), state.acc) : lineDmg(w, b));
-  const val = (w, d) => {
-    const b = band(w, d);
-    return b ? lineVal(w, b) : null;
-  };
+  // Lines stay straight through sweet spots (the bars above the plot mark them): for
+  // weapons with a sweet spot, damage is capped at the close-range value.
+  const cap = (w) => (sweetSpots(w).length ? w.damage[0].dmg : Infinity);
+  const lineDmgAt = (w, d) => { const v = dmgAt(w, d); return v == null ? null : Math.min(v, cap(w)) * zoneMult(w); };
+  const val = (w, d) => { const v = lineDmgAt(w, d); return v == null ? null : isTtk ? ttkAcc(w, v, state.acc) : v; };
+  const inSweet = (w, d) => sweetSpots(w).find((b) => d >= b.from && (b.to == null || d < b.to));
   const unit = isTtk ? " ms" : "";
 
+  // Points of each line: constant bands are flat; ramps are sampled (straight pieces for
+  // damage, steps for TTK where the shots-to-kill change).
   const series = ws.map((w) => {
     const pts = [];
     for (const b of w.damage ?? []) {
       if (b.from >= xMax) break;
-      const v = lineVal(w, b);
-      pts.push([b.from, v], [Math.min(b.to ?? xMax, xMax), v]);
+      const to = Math.min(b.to ?? xMax, xMax);
+      if (b.dmgEnd == null) {
+        const v = val(w, b.from);
+        pts.push([b.from, v], [to, v]);
+        continue;
+      }
+      const stepM = isTtk ? 0.1 : 0.5;
+      let prev = null;
+      for (let d = b.from; d <= to + 1e-9; d += stepM) {
+        const dd = Math.min(d, to - 1e-6), v = val(w, dd);
+        if (isTtk) {
+          if (prev == null) pts.push([b.from, v]);
+          else if (v !== prev) pts.push([dd, prev], [dd, v]);
+          prev = v;
+        } else pts.push([Math.min(d, to), v]);
+      }
+      if (isTtk) pts.push([to, prev]);
     }
     return { w, pts, color: colorOf(w.id) };
   });
@@ -415,6 +438,7 @@ function drawChart(ws) {
     for (let i = 1; i < pts.length; i++) {
       let [[ax, ay], [bx, by]] = [pts[i - 1], pts[i]];
       if (ax === bx && ay === by) continue;
+      if (ax !== bx && ay !== by) { add([ax, ay, bx, by], si); continue; } // ramp piece
       if (ay === by) { // horizontal: cut at every x breakpoint
         if (ax > bx) [ax, bx] = [bx, ax];
         const cuts = [ax, ...XS.filter((v) => v > ax && v < bx), bx];
@@ -470,9 +494,9 @@ function drawChart(ws) {
   root.append(hit);
 
   const sweetNote = (w, d) => {
-    const b = band(w, d);
-    if (!b || !isSweet(w, b)) return "";
-    return isTtk ? " · sweet spot" : ` · sweet spot: ${fmt.num(zoneDmg(b))}`;
+    const b = inSweet(w, d);
+    if (!b) return "";
+    return isTtk ? " · sweet spot" : ` · sweet spot: ${fmt.num(b.dmg * zoneMult(w))}`;
   };
   const tip = $("#tip");
   const move = (ev) => {
@@ -511,8 +535,10 @@ async function init() {
   state.byId = new Map(data.weapons.map((w) => [w.id, w]));
   $("#count").textContent = data.weapons.length;
   if (data.meta.season) { $("#season").textContent = data.meta.season; $("#season").hidden = false; }
-  $("#sources").replaceChildren(...data.meta.sources.flatMap((s, i) => [
-    i ? " and " : "", el("a", { href: s.url, rel: "noopener", title: s.note }, s.name)]));
+  state.sourceNames = Object.fromEntries(data.meta.sources.map((s) => [s.id, s.name]));
+  const linked = data.meta.sources.filter((s) => s.url);
+  $("#sources").replaceChildren(...linked.flatMap((s, i) => [
+    i ? (i === linked.length - 1 ? " and " : ", ") : "", el("a", { href: s.url, rel: "noopener" }, s.name)]));
 
   const cats = ["All", ...data.meta.categories.filter((c) => data.weapons.some((w) => w.category === c))];
   const renderCats = () => $("#cats").replaceChildren(...cats.map((c) => el("button", {

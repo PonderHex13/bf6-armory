@@ -33,29 +33,27 @@ python3 tools/build_data.py --fetch   # re-download source pages into .cache/ an
 python3 tools/build_data.py           # rebuild data/weapons.json from .cache/ only
 ```
 
-The script uses only the standard library. It merges two community sources:
+The script uses only the standard library. No single site's data is copied wholesale: every value is cross-checked, and the page shows how many independent sources agree (✓2, ✓3…) or marks it **unconfirmed**.
 
-| Source | Used for |
+| Source | Role |
 |---|---|
-| [Battlefield Companion](https://www.companionbattlefield.com/weapons) | Stats taken from the game files (RPM, velocity, mag, reload, ADS, recoil), the damage drop-off distances, and sniper and shotgun damage. Its range tables round damage to the shots-to-kill threshold (25 instead of 26), so the per-hit values come from Battlefinity. |
-| [Battlefinity](https://battlefinity.gg/weapon-stats/battlefield) | Damage values for all other weapons, split by chest, stomach/limbs and head as in the 1.3.3.0 model. The range distances (9/21/36/75 m) still come from Companion, because Battlefinity rounds them to 10/20/35. Also headshot multipliers, the Season 5 weapons (marked **NEW**) and any gaps. |
+| [BF6 Tracker](https://battlefield6tracker.com/weapons/) | Starting value for each stat: game data (dated on each page), damage ramps, limb and headshot multipliers. Its terms allow light programmatic access. |
+| [Battlefield Companion](https://www.companionbattlefield.com/weapons) | Check source: game-file stats; its range tables round damage to the kill threshold, so they confirm shots-to-kill and drop-off distances. |
+| [Battlefinity](https://battlefinity.gg/weapon-stats/battlefield) | Check source: per-hit damage, stats, multipliers. |
+| [Community database](https://bf6-weapon-stats.vercel.app/) | Check source: firing-range measurements (whole numbers). |
+| [rnkd.gg](https://rnkd.gg/battlefield6/weapons/) | Check source: base damage, stats, headshot multipliers. |
+| EA patch notes (`data/patches.json`) | Official values: velocities (1.3.3.0), sweet spots, limb multipliers per class, later balance changes. |
+| Player tests (`PLAYER_TESTS` in `tools/build_data.py`) | Values confirmed in game, e.g. the Mk 24 headshot multiplier. |
 
-Where the two sources disagree on a stat, the site shows Companion's value. Battlefinity's value is kept in `battlefinityDiffers` and shown in the weapon's detail row. Headshot multipliers are the standard-ammo values from `STANDARD_HS` in `tools/build_data.py`, cross-checked against rnkd.gg.
+When sources disagree, the value with the most agreeing sources wins; ties go to the higher source in that list. The other values stay in `alt` and show on hover in the weapon's detail row.
 
-If a site changes its HTML, the parsers in `tools/build_data.py` (`parse_companion`, `parse_battlefinity`) need updating.
-
-Sources used to check the data (not imported):
-- [EA patch notes](https://www.ea.com/games/battlefield/battlefield-6/news): 1.3.3.0, 1.4.2.0, 1.4.3.0, 2.1.1.0 and 2.1.2.0.
-- [senseos.gg](https://senseos.gg/wiki/battlefield-6/weapons/): per-weapon change history.
-- [oysi.tv](https://oysi.tv/bf6-chart): pre-June damage data with exact drop-off distances (9.5 / 21.5 / 37.5 / 75 m).
-- [bf6loadouts](https://bf6loadouts.com/weapons): base stats only.
-- [rnkd.gg](https://rnkd.gg/battlefield6/weapons/): headshot multipliers for all weapons. Its values match the standard-ammo multipliers in `tools/build_data.py` for 66 of 67 weapons; the exception is the vz. 61.
+Also consulted while building the data: [senseos.gg](https://senseos.gg/wiki/battlefield-6/weapons/) (per-weapon change history) and [oysi.tv](https://oysi.tv/bf6-chart) (pre-June drop-off distances).
 
 ### Patch-note changes
 
-The scraped sources lag behind balance patches. Put changes from official patch notes in `data/patches.json`; the build script applies them on top of the scraped data, so they survive a re-scrape. Each change records its patch name and source link, and the page shows them in that weapon's detail row. The file also lists the season's new weapons, which get the **NEW** badge. Update `season` and `newWeapons` when a new season starts.
+Put numbers from official patch notes in `data/patches.json`. They count as one more source (EA), so a patch value that matches the game data confirms it, and one that disagrees shows up in `alt`. The file also lists the season's new weapons, which get the **NEW** badge. Update `season` and `newWeapons` when a new season starts.
 
-To fix or add a weapon by hand, edit `data/weapons.json` directly (it's regenerated on the next build, so prefer `patches.json`). Each weapon's damage is a list of `{from, to, dmg}` bands, with `to: null` for the last band. The page computes shots to kill and TTK from those bands and the RPM.
+`data/weapons.json` is regenerated on every build, so don't edit it by hand. Each weapon's damage is a list of bands `{from, to, dmg, dmgEnd?, src}` (`dmgEnd` marks a linear ramp, `to: null` the last band); the page computes shots to kill and TTK from those and the fire rate.
 
 ## Layout
 
@@ -64,15 +62,15 @@ index.html            page
 assets/app.js         table, filters, compare chart
 assets/style.css      styles (dark theme, orange accent)
 data/weapons.json     generated weapon data
-tools/build_data.py   scraper and merger
+tools/build_data.py   fetches the sources and cross-checks them
 tools/ui_check.py     browser check with screenshots (Playwright)
-data/patches.json     patch-note changes applied on top of the scraped data
+data/patches.json     numbers from EA patch notes (one of the sources)
 ```
 
 ## License and data
 
 The code (HTML, CSS, JavaScript, Python) is MIT-licensed, see [LICENSE](LICENSE).
 
-The weapon data in `data/` is **not** covered by the MIT license. It's compiled from the community sites above (Battlefield Companion, Battlefinity) and EA's patch notes, and remains subject to their terms. Credit them if you reuse it. `tools/build_data.py` identifies itself to those sites and only runs when you start it.
+The weapon data in `data/` is **not** covered by the MIT license. It's cross-checked from the community sites above and EA's patch notes, and remains subject to their terms. Credit them if you reuse it. `tools/build_data.py` identifies itself to those sites and only runs when you start it.
 
 Fan-made, not affiliated with or endorsed by Electronic Arts or Battlefield Studios. Battlefield and Battlefield 6 are trademarks of Electronic Arts Inc.
