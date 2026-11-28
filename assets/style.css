@@ -274,6 +274,28 @@ h2::before { content: ""; width: 3px; height: 14px; border-radius: 2px; backgrou
   .wtable > tbody > tr.detail > td { display: block; padding: 6px 12px 16px; }
   .detail-grid { gap: 12px; }
   .detail-grid > div { max-width: 100%; overflow-x: auto; }
+  .detail-grid > div:first-child { width: 100%; }
+  /* damage by range: one small card per range */
+  .dmg-table, .dmg-table tbody { display: block; width: 100%; }
+  .dmg-table .d-head { display: none; }
+  .dmg-table tr {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 10px;
+    grid-template-areas: "range dmg src" "chest limb head";
+    padding: 8px 0; border-top: 1px solid var(--line);
+  }
+  .dmg-table tr:nth-child(2) { border-top: 0; }
+  .dmg-table td { padding: 0 !important; text-align: left !important; }
+  .dmg-table .d-range { grid-area: range; font-weight: 650; }
+  .dmg-table .d-dmg { grid-area: dmg; }
+  .dmg-table .d-dmg::before { content: "dmg "; color: var(--text-3); font-size: 11px; }
+  .dmg-table .d-src { grid-area: src; text-align: right !important; }
+  .dmg-table .d-zone:nth-of-type(3) { grid-area: chest; }
+  .dmg-table .d-zone:nth-of-type(4) { grid-area: limb; }
+  .dmg-table .d-zone:nth-of-type(5) { grid-area: head; }
+  .dmg-table .d-zone::before {
+    content: attr(data-label); display: block;
+    font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3);
+  }
   .detail table th, .detail table td { padding-right: 10px; }
 }
 

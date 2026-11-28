@@ -211,21 +211,22 @@ function detail(w) {
   let dmgTable;
   if (w.damage) {
     // Time to kill for one zone over a band; ramps show the range from start to end.
-    const zoneCell = (b, mult) => {
+    const zoneCell = (b, mult, label) => {
       const d0 = b.dmg * mult, d1 = (b.dmgEnd ?? b.dmg) * mult;
       const s0 = stkOf(d0), s1 = stkOf(d1);
       const t0 = ttkOf(w, d0), t1 = ttkOf(w, d1);
       const ttk = s0 === s1 ? fmt.ttk(t0) : `${fmt.ttk(Math.min(t0, t1))}–${fmt.ttk(Math.max(t0, t1))}`;
       const shots = s0 === s1 ? `${s0}×` : `${Math.min(s0, s1)}–${Math.max(s0, s1)}×`;
-      return el("td", { title: `${fmt.num(d0)}${b.dmgEnd != null ? ` → ${fmt.num(d1)}` : ""} damage per hit` }, ttk, el("span", { class: "stk" }, ` ${shots}`));
+      return el("td", { class: "d-zone", "data-label": label, title: `${fmt.num(d0)}${b.dmgEnd != null ? ` → ${fmt.num(d1)}` : ""} damage per hit` },
+        ttk, el("span", { class: "stk" }, ` ${shots}`));
     };
-    dmgTable = el("table", {},
-      el("tr", {}, ...["Range", "Damage", "Chest", "Stomach / limbs", "Head", ""].map((h) => el("th", {}, h))),
+    dmgTable = el("table", { class: "dmg-table" },
+      el("tr", { class: "d-head" }, ...["Range", "Damage", "Chest", "Stomach / limbs", "Head", ""].map((h) => el("th", {}, h))),
       ...w.damage.map((b) => el("tr", {},
-        el("td", {}, b.to == null ? `${b.from}+ m` : `${b.from}–${b.to} m`),
-        el("td", {}, b.dmgEnd != null ? `${fmt.num(b.dmg)} → ${fmt.num(b.dmgEnd)}` : fmt.num(b.dmg)),
-        zoneCell(b, 1), zoneCell(b, w.limbMult ?? 1), zoneCell(b, w.hsMult ?? 1),
-        el("td", {}, confirmMark(b.src, null)))));
+        el("td", { class: "d-range" }, b.to == null ? `${b.from}+ m` : `${b.from}–${b.to} m`),
+        el("td", { class: "d-dmg" }, b.dmgEnd != null ? `${fmt.num(b.dmg)} → ${fmt.num(b.dmgEnd)}` : fmt.num(b.dmg)),
+        zoneCell(b, 1, "Chest"), zoneCell(b, w.limbMult ?? 1, "Limbs"), zoneCell(b, w.hsMult ?? 1, "Head"),
+        el("td", { class: "d-src" }, confirmMark(b.src, null)))));
   } else {
     dmgTable = el("p", { class: "muted" }, "Damage by range hasn't been published for this weapon yet.");
   }
