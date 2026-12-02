@@ -537,12 +537,29 @@ function drawChart(ws) {
 
 // ---------------------------------------------------------------- init
 
+// "Game data: 10 Nov 2026", flagged once it is old enough that a patch may have changed it.
+const STALE_DAYS = 30;
+function showFreshness(meta) {
+  const day = (iso) => iso && !isNaN(Date.parse(iso)) ? new Date(iso + "T00:00:00Z") : null;
+  const fmt = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const game = day(meta.gameData), built = day(meta.generated);
+  if (!game) return;
+  const age = Math.floor((Date.now() - game) / 86400000);
+  const stale = age > STALE_DAYS;
+  const box = $("#fresh");
+  box.replaceChildren(" · Game data: ", el("time", { datetime: meta.gameData }, fmt(game)),
+    stale ? el("span", { class: "stale" }, ` (${age} days old, may predate the latest patch)`) : "");
+  box.title = built ? `Game data dated ${fmt(game)}; this page's data was rebuilt on ${fmt(built)}.` : "";
+  box.hidden = false;
+}
+
 async function init() {
   const data = await (await fetch("data/weapons.json")).json();
   state.weapons = data.weapons;
   state.byId = new Map(data.weapons.map((w) => [w.id, w]));
   $("#count").textContent = data.weapons.length;
   if (data.meta.season) { $("#season").textContent = data.meta.season; $("#season").hidden = false; }
+  showFreshness(data.meta);
   state.sourceNames = Object.fromEntries(data.meta.sources.map((s) => [s.id, s.name]));
   const linked = data.meta.sources.filter((s) => s.url);
   $("#sources").replaceChildren(...linked.flatMap((s, i) => [
