@@ -84,6 +84,11 @@ function readHash() {
   state.chart = p.get("c") === "dmg" ? "dmg" : "ttk";
   state.acc = ACC_OPTIONS.includes(+p.get("a")) ? +p.get("a") : 100;
   state.zone = p.get("z") in ZONES ? p.get("z") : "chest";
+  const t = p.get("t");
+  state.cat = state.weapons.some((w) => w.category === t) ? t : "All";
+  // Sort is "s=key" (ascending) or "s=-key" (descending)
+  const s = p.get("s") ?? "", key = s.replace(/^-/, "");
+  state.sort = COLS.some((c) => c.key === key) ? { key, dir: s.startsWith("-") ? -1 : 1 } : { key: null, dir: 1 };
 }
 function writeHash() {
   const p = new URLSearchParams();
@@ -91,6 +96,8 @@ function writeHash() {
   if (state.chart !== "ttk") p.set("c", state.chart);
   if (state.acc !== 100) p.set("a", state.acc);
   if (state.zone !== "chest") p.set("z", state.zone);
+  if (state.cat !== "All") p.set("t", state.cat);
+  if (state.sort.key) p.set("s", (state.sort.dir < 0 ? "-" : "") + state.sort.key);
   history.replaceState(null, "", "#" + p.toString().replace(/%2C/g, ","));
 }
 const colorOf = (id) => css(COLORS[state.cmp.indexOf(id)]);
@@ -128,7 +135,7 @@ function renderHead() {
       title: "Sort",
       onclick: () => {
         state.sort = active ? { key: c.key, dir: -state.sort.dir } : { key: c.key, dir: c.dir };
-        renderHead(); renderTable();
+        writeHash(); renderHead(); renderTable();
       },
     }, c.label + arrow));
   }
@@ -544,15 +551,14 @@ async function init() {
   const cats = ["All", ...data.meta.categories.filter((c) => data.weapons.some((w) => w.category === c))];
   const renderCats = () => $("#cats").replaceChildren(...cats.map((c) => el("button", {
     type: "button", "aria-pressed": String(state.cat === c),
-    onclick: () => { state.cat = c; renderCats(); renderTable(); },
+    onclick: () => { state.cat = c; writeHash(); renderCats(); renderTable(); },
   }, c === "All" ? "All" : CAT_LABEL[c] ?? c)));
-  renderCats();
 
   $("#q").addEventListener("input", (e) => { state.q = e.target.value; renderTable(); });
   $("#sortSel").addEventListener("change", (e) => {
     const [key, dir] = e.target.value.split(":");
     state.sort = key ? { key, dir: +dir } : { key: null, dir: 1 };
-    renderHead(); renderTable();
+    writeHash(); renderHead(); renderTable();
   });
   for (const b of document.querySelectorAll("[data-chart]")) {
     b.addEventListener("click", () => { state.chart = b.dataset.chart; writeHash(); renderCompare(); });
@@ -569,9 +575,10 @@ async function init() {
 
   // A pasted or hand-edited link (only the #... part changing) re-reads the state.
   // writeHash() uses replaceState, which doesn't fire this, so there's no loop.
-  addEventListener("hashchange", () => { readHash(); renderCompare(); renderTable(); });
+  addEventListener("hashchange", () => { readHash(); renderCats(); renderHead(); renderCompare(); renderTable(); });
 
   readHash();
+  renderCats();
   renderHead();
   renderCompare();
   renderTable();
